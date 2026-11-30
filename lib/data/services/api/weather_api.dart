@@ -34,10 +34,22 @@ class WeatherApi {
   }
 
   /// Searches places by name (`GET /api/weather/places?q=`).
-  Future<Result<List<Place>>> places(ServerAddress server, String query) async {
+  ///
+  /// Region and country names come in [language] ("en", "de"); empty
+  /// leaves the choice to the server.
+  Future<Result<List<Place>>> places(
+    ServerAddress server,
+    String query, {
+    String language = '',
+  }) async {
     final uri = server
         .resolve('/api/weather/places')
-        .replace(queryParameters: {'q': query});
+        .replace(
+          queryParameters: {
+            'q': query,
+            if (language.isNotEmpty) 'lang': language,
+          },
+        );
     return switch (await _client.getJson(uri)) {
       Ok(:final value) => switch (parsePlaces(value)) {
         final places? => Result.ok(places),
@@ -119,6 +131,8 @@ Weather? parseWeather(Object? json) {
       condition: WeatherCondition.fromCode(code),
       days: parsed,
       isDay: json['isDay'] != false,
+      hours: _hours(json['hours']),
+      rainNotice: _rainNotice(json['rainNotice']),
     );
   }
   return null;
@@ -127,3 +141,44 @@ Weather? parseWeather(Object? json) {
 /// A moment such as the server's `sunrise`; `null` if absent or unreadable.
 DateTime? _instant(Object? value) =>
     value is String ? DateTime.tryParse(value) : null;
+
+/// The hours of the forecast; entries that do not match are left out, as
+/// old servers send none.
+List<WeatherHour> _hours(Object? json) => switch (json) {
+  final List<Object?> hours => [
+    for (final h in hours)
+      if (h
+          case {
+                'time': final String time,
+                'temperature': final num temperature,
+                'weatherCode': final int code,
+              } &&
+              final Map<String, Object?> o)
+        if (DateTime.tryParse(time)?.toLocal() case final at?)
+          WeatherHour(
+            time: at,
+            temperature: temperature.toDouble(),
+            condition: WeatherCondition.fromCode(code),
+            precipitationProbability: switch (o['precipitationProbability']) {
+              final num p => p.round(),
+              _ => 0,
+            },
+          ),
+  ],
+  _ => const [],
+};
+
+/// The rain notice, or `null` if none is due or it does not match.
+RainNotice? _rainNotice(Object? json) {
+  if (json case {'from': final String from, 'kind': final String kind}
+      when json is Map<String, Object?>) {
+    final at = DateTime.tryParse(from)?.toLocal();
+    if (at == null) return null;
+    return RainNotice(
+      from: at,
+      snow: kind == 'snow',
+      ongoing: json['ongoing'] == true,
+    );
+  }
+  return null;
+}

@@ -245,6 +245,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String weatherRainFrom(String time) {
+    return 'Regen ab $time Uhr';
+  }
+
+  @override
+  String weatherSnowFrom(String time) {
+    return 'Schnee ab $time Uhr';
+  }
+
+  @override
+  String get weatherRainNow => 'Es regnet gerade';
+
+  @override
+  String get weatherSnowNow => 'Es schneit gerade';
+
+  @override
+  String get weatherNextHours => 'Nächste Stunden';
+
+  @override
+  String get weatherNow => 'Jetzt';
+
+  @override
   String get weatherNoPlace => 'Noch kein Ort gewählt.';
 
   @override

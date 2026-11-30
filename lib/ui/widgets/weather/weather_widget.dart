@@ -50,10 +50,11 @@ class WeatherWidget extends StatelessWidget {
     WeatherViewModel viewModel,
   ) async {
     final l10n = context.l10n;
+    final language = Localizations.localeOf(context).languageCode;
     final place = await ChoiceSearchSheet.show<Place>(
       context,
       title: l10n.setUpPlaceTitle,
-      search: viewModel.searchPlaces,
+      search: (query) => viewModel.searchPlaces(query, language: language),
       label: (place) => place.name,
       detail: (place) =>
           [place.region, place.country].where((s) => s.isNotEmpty).join(', '),
@@ -188,6 +189,8 @@ class _WeatherContent extends StatelessWidget {
   // tile needs to tell how many days fit below the current weather.
   static const _dayRowHeight = 28.0;
   static const _headerHeight = 84.0;
+  // The rain notice line and the gap above it.
+  static const _noticeHeight = 28.0;
 
   @override
   Widget build(BuildContext context) {
@@ -222,12 +225,23 @@ class _WeatherContent extends StatelessWidget {
             ),
           ],
         ),
+        if (weather.rainNotice case final notice?) ...[
+          const SizedBox(height: Dimens.gapSmall),
+          _RainNoticeLine(notice: notice, locale: locale),
+        ],
+        // The hours are for the full view; a tile has no room for a strip.
+        if (weather.hours.length > 1 && !WidgetSizeScope.inGrid(context)) ...[
+          const SizedBox(height: Dimens.gapCard),
+          _HourStrip(weather: weather, locale: locale),
+        ],
         if (weather.days.isNotEmpty) ...[
           const SizedBox(height: Dimens.gapCard),
           TileRows(
             items: weather.days,
             rowHeight: _dayRowHeight,
-            reserved: _headerHeight,
+            reserved:
+                _headerHeight +
+                (weather.rainNotice == null ? 0 : _noticeHeight),
             minRows: 0,
             rowBuilder: (context, day) => Semantics(
               container: true,
@@ -261,6 +275,97 @@ class _WeatherContent extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// "Rain from 15:00" below the current weather.
+class _RainNoticeLine extends StatelessWidget {
+  const _RainNoticeLine({required this.notice, required this.locale});
+
+  final RainNotice notice;
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final time = DateFormat.Hm(locale).format(notice.from);
+    final text = switch ((notice.snow, notice.ongoing)) {
+      (false, true) => l10n.weatherRainNow,
+      (true, true) => l10n.weatherSnowNow,
+      (false, false) => l10n.weatherRainFrom(time),
+      (true, false) => l10n.weatherSnowFrom(time),
+    };
+    return Row(
+      children: [
+        Icon(
+          notice.snow ? Icons.ac_unit : Icons.water_drop_outlined,
+          size: Dimens.iconSmall,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        const SizedBox(width: Dimens.gapSmall),
+        Expanded(child: Text(text)),
+      ],
+    );
+  }
+}
+
+/// The next hours side by side; scrolls sideways when they do not fit.
+class _HourStrip extends StatelessWidget {
+  const _HourStrip({required this.weather, required this.locale});
+
+  final Weather weather;
+  final String locale;
+
+  // The hours of the next half day; the server sends a full day.
+  static const _shown = 12;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Semantics(
+      container: true,
+      label: l10n.weatherNextHours,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final (i, hour) in weather.hours.take(_shown).indexed)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: Dimens.gapCard),
+                child: Column(
+                  children: [
+                    Text(
+                      i == 0
+                          ? l10n.weatherNow
+                          : DateFormat.Hm(locale).format(hour.time),
+                      style: muted,
+                    ),
+                    const SizedBox(height: Dimens.gapTiny),
+                    Icon(
+                      iconOf(hour.condition, day: weather.isDayAt(hour.time)),
+                      size: Dimens.iconSmall,
+                      semanticLabel: labelOf(l10n, hour.condition),
+                    ),
+                    const SizedBox(height: Dimens.gapTiny),
+                    Text(l10n.weatherDegrees(hour.temperature.round())),
+                    if (hour.precipitationProbability >= 10)
+                      Text(
+                        '${hour.precipitationProbability} %',
+                        style: muted?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

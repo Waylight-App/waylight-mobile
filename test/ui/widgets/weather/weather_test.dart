@@ -111,7 +111,16 @@ void main() {
         alignment: Alignment.topLeft,
         child: SizedBox.fromSize(
           size: pixels,
-          child: WidgetSizeScope(size: size, child: view),
+          // Like the dashboard tile: the view is laid out in a scroll
+          // view and told the height it has.
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: WidgetSizeScope(
+              size: size,
+              height: pixels.height,
+              child: view,
+            ),
+          ),
         ),
       );
     }
@@ -169,6 +178,73 @@ void main() {
     expect(find.text('Thu'), findsOneWidget);
     expect(find.text('8° / 16°'), findsOneWidget);
     expect(find.text(l10nEn.weatherPrecipitation(80)), findsOneWidget);
+  });
+
+  Weather wet({bool snow = false, bool ongoing = false}) => Weather(
+    temperature: 14.2,
+    apparentTemperature: 12.8,
+    condition: WeatherCondition.partlyCloudy,
+    days: sampleWeather().days,
+    hours: [
+      for (var i = 0; i < 4; i++)
+        WeatherHour(
+          time: DateTime(2026, 11, 19, 12 + i),
+          temperature: 14.0 - i,
+          condition: i < 2 ? WeatherCondition.overcast : WeatherCondition.rain,
+          precipitationProbability: i < 2 ? 0 : 70,
+        ),
+    ],
+    rainNotice: RainNotice(
+      from: DateTime(2026, 11, 19, 14),
+      snow: snow,
+      ongoing: ongoing,
+    ),
+  );
+
+  testWidgets('tells when the rain starts in a medium tile', (tester) async {
+    weather.result = Result.ok(wet());
+    await pump(
+      tester,
+      {'lat': 1.0, 'lon': 2.0},
+      tile: (WidgetSize.medium, const Size(328, 190)),
+    );
+    expect(find.text(l10nEn.weatherRainFrom('14:00')), findsOneWidget);
+    // A tile has no room for the hours.
+    expect(find.text(l10nEn.weatherNow), findsNothing);
+  });
+
+  testWidgets('shows the hours in the detail', (tester) async {
+    weather.result = Result.ok(wet());
+    await pump(tester, {'lat': 1.0, 'lon': 2.0});
+    expect(find.text(l10nEn.weatherRainFrom('14:00')), findsOneWidget);
+    expect(find.text(l10nEn.weatherNow), findsOneWidget);
+    expect(find.text('13:00'), findsOneWidget);
+    expect(find.text('70 %'), findsWidgets);
+  });
+
+  testWidgets('says snow in words', (tester) async {
+    weather.result = Result.ok(wet(snow: true));
+    await pump(tester, {'lat': 1.0, 'lon': 2.0});
+    expect(find.text(l10nEn.weatherSnowFrom('14:00')), findsOneWidget);
+  });
+
+  testWidgets('says when it rains already', (tester) async {
+    weather.result = Result.ok(wet(ongoing: true));
+    await pump(tester, {'lat': 1.0, 'lon': 2.0});
+    expect(find.text(l10nEn.weatherRainNow), findsOneWidget);
+  });
+
+  testWidgets('shows neither notice nor hours for old servers', (tester) async {
+    await pump(tester, {'lat': 1.0, 'lon': 2.0});
+    expect(find.text(l10nEn.weatherNow), findsNothing);
+    expect(find.textContaining('Rain from'), findsNothing);
+  });
+
+  test('searches places in the interface language', () async {
+    final viewModel = create({'lat': 1.0, 'lon': 2.0});
+    await viewModel.searchPlaces('Oldenburg', language: 'de');
+    expect(weather.placeLanguages, ['de']);
+    viewModel.dispose();
   });
 
   testWidgets('explains a missing place', (tester) async {

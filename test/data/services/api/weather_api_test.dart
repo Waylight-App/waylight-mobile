@@ -58,6 +58,70 @@ void main() {
     expect(parseWeather(jsonDecode(demo))!.isDay, isTrue);
   });
 
+  test('reads the hours and the rain notice; old servers have none', () {
+    Map<String, Object?> body(Map<String, Object?> extra) => {
+      'temperature': 3,
+      'apparentTemperature': 1,
+      'weatherCode': 0,
+      'days': <Object?>[],
+      ...extra,
+    };
+    final weather = parseWeather(
+      body({
+        'hours': [
+          {
+            'time': '2026-11-19T08:00:00Z',
+            'temperature': 3.4,
+            'weatherCode': 61,
+            'precipitationProbability': 70,
+            'precipitation': 0.4,
+          },
+          {'time': 'x', 'temperature': 1, 'weatherCode': 0},
+          {'time': '2026-11-19T09:00:00Z', 'temperature': 4, 'weatherCode': 3},
+        ],
+        'rainNotice': {
+          'from': '2026-11-19T14:00:00Z',
+          'kind': 'snow',
+          'ongoing': false,
+        },
+      }),
+    )!;
+
+    expect(weather.hours, hasLength(2));
+    expect(weather.hours.first.time.toUtc(), DateTime.utc(2026, 11, 19, 8));
+    expect(weather.hours.first.condition, WeatherCondition.lightRain);
+    expect(weather.hours.first.precipitationProbability, 70);
+    expect(weather.hours.last.precipitationProbability, 0);
+    expect(weather.rainNotice!.snow, isTrue);
+    expect(weather.rainNotice!.ongoing, isFalse);
+    expect(weather.rainNotice!.from.toUtc(), DateTime.utc(2026, 11, 19, 14));
+
+    final old = parseWeather(body({'rainNotice': null}))!;
+    expect(old.hours, isEmpty);
+    expect(old.rainNotice, isNull);
+    // Showing fewer days keeps both.
+    expect(weather.withDays(0).hours, hasLength(2));
+    expect(weather.withDays(0).rainNotice, isNotNull);
+  });
+
+  test('asks for place names in the interface language', () async {
+    final asked = <Uri>[];
+    final api = WeatherApi(
+      ApiClient(
+        client: MockClient((request) async {
+          asked.add(request.url);
+          return http.Response('[]', 200);
+        }),
+      ),
+    );
+
+    await api.places(testServer(), 'Oldenburg', language: 'de');
+    await api.places(testServer(), 'Oldenburg');
+
+    expect(asked.first.queryParameters, {'q': 'Oldenburg', 'lang': 'de'});
+    expect(asked.last.queryParameters, {'q': 'Oldenburg'});
+  });
+
   test('rejects other JSON', () {
     expect(parseWeather(null), isNull);
     expect(parseWeather({'temperature': 'warm'}), isNull);

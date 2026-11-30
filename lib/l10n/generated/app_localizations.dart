@@ -512,6 +512,42 @@ abstract class AppLocalizations {
   /// **'{value} % rain'**
   String weatherPrecipitation(int value);
 
+  /// Rain is due; the time is the start of the first wet hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain from {time}'**
+  String weatherRainFrom(String time);
+
+  /// Snow is due; the time is the start of the first wet hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow from {time}'**
+  String weatherSnowFrom(String time);
+
+  /// It rains at the place right now.
+  ///
+  /// In en, this message translates to:
+  /// **'Raining now'**
+  String get weatherRainNow;
+
+  /// It snows at the place right now.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowing now'**
+  String get weatherSnowNow;
+
+  /// Screen reader label of the hourly forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Next hours'**
+  String get weatherNextHours;
+
+  /// Label of the current hour in the hourly forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get weatherNow;
+
   /// Weather widget without a place.
   ///
   /// In en, this message translates to:

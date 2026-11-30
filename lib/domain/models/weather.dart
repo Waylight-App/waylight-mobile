@@ -7,6 +7,8 @@ final class Weather {
     required this.condition,
     required this.days,
     this.isDay = true,
+    this.hours = const [],
+    this.rainNotice,
     this._sunDays,
   });
 
@@ -26,6 +28,13 @@ final class Weather {
   /// weather. Servers without the flag read as day.
   final bool isDay;
 
+  /// The next hours, from the current one on. Empty for servers without
+  /// the hourly forecast (Waylight-App/waylight#861).
+  final List<WeatherHour> hours;
+
+  /// When rain or snow starts within the next hours, if it is due.
+  final RainNotice? rainNotice;
+
   final List<ForecastDay>? _sunDays;
 
   /// The same weather with only the first [count] days shown. The sun times
@@ -36,6 +45,8 @@ final class Weather {
     condition: condition,
     days: days.take(count).toList(),
     isDay: isDay,
+    hours: hours,
+    rainNotice: rainNotice,
     sunDays: _sunDays ?? days,
   );
 
@@ -69,6 +80,49 @@ final class Weather {
     if (now.difference(last) > const Duration(hours: 24)) return isDay;
     return day;
   }
+}
+
+/// The forecast for one hour.
+final class WeatherHour {
+  /// Creates the hour.
+  const WeatherHour({
+    required this.time,
+    required this.temperature,
+    required this.condition,
+    required this.precipitationProbability,
+  });
+
+  /// The start of the hour, in the phone's time zone.
+  final DateTime time;
+
+  /// The temperature, in °C.
+  final double temperature;
+
+  /// The weather of the hour.
+  final WeatherCondition condition;
+
+  /// The chance of rain or snow, 0–100 %.
+  final int precipitationProbability;
+}
+
+/// When rain or snow starts, as the server works it out: the first hour
+/// within twelve hours that is likely or already wet.
+final class RainNotice {
+  /// Creates the notice.
+  const RainNotice({
+    required this.from,
+    required this.snow,
+    required this.ongoing,
+  });
+
+  /// The start of the first wet hour, in the phone's time zone.
+  final DateTime from;
+
+  /// Whether it is snow rather than rain.
+  final bool snow;
+
+  /// Whether it is wet in the current hour already.
+  final bool ongoing;
 }
 
 /// The forecast for one day.

@@ -110,11 +110,15 @@ class WeatherViewModel extends ChangeNotifier {
     return places.useMyLocation(server, name);
   }
 
-  /// The places whose name matches [query].
-  Future<Result<List<Place>>> searchPlaces(String query) async {
+  /// The places whose name matches [query], with region names in
+  /// [language] (the interface language).
+  Future<Result<List<Place>>> searchPlaces(
+    String query, {
+    String language = '',
+  }) async {
     final server = _serverRepository.current;
     if (server == null) return const Result.error(NotConnectedException());
-    return _weatherRepository.places(server, query);
+    return _weatherRepository.places(server, query, language: language);
   }
 
   Future<Result<void>> _choosePlace(Place place) async {

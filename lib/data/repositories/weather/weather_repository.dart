@@ -13,5 +13,11 @@ abstract interface class WeatherRepository {
   });
 
   /// The places whose name matches [query], for choosing one (#230).
-  Future<Result<List<Place>>> places(ServerAddress server, String query);
+  ///
+  /// Region and country names come in [language] ("en", "de").
+  Future<Result<List<Place>>> places(
+    ServerAddress server,
+    String query, {
+    String language = '',
+  });
 }

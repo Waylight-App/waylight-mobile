@@ -21,6 +21,9 @@ class WeatherRepositoryRemote implements WeatherRepository {
   }) => _api.weather(server, lat: lat, lon: lon);
 
   @override
-  Future<Result<List<Place>>> places(ServerAddress server, String query) =>
-      _api.places(server, query);
+  Future<Result<List<Place>>> places(
+    ServerAddress server,
+    String query, {
+    String language = '',
+  }) => _api.places(server, query, language: language);
 }

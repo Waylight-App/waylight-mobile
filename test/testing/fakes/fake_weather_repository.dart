@@ -32,8 +32,15 @@ class FakeWeatherRepository implements WeatherRepository {
   @override
   Future<Result<List<Place>>> places(
     ServerAddress server,
-    String query,
-  ) async => placesResult;
+    String query, {
+    String language = '',
+  }) async {
+    placeLanguages.add(language);
+    return placesResult;
+  }
+
+  /// The languages [places] was asked in.
+  final List<String> placeLanguages = [];
 }
 
 /// Weather with four forecast days from 19 November 2026, for tests.
