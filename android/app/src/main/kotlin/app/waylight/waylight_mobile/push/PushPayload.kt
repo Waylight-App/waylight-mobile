@@ -8,7 +8,13 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /** What a push notification shows, after decryption. */
-data class PushContent(val title: String, val body: String, val link: String?)
+data class PushContent(
+    val title: String,
+    val body: String,
+    val link: String?,
+    /** Names the part of Waylight the message is about; selects the notification channel. */
+    val topic: String? = null,
+)
 
 /**
  * Opens a payload sealed by the server's pushproto package (server ADR
@@ -35,6 +41,7 @@ object PushPayload {
                 title = json.optString("title"),
                 body = json.optString("body"),
                 link = json.optString("link").ifEmpty { null },
+                topic = json.optString("topic").ifEmpty { null },
             )
         } catch (e: Exception) {
             // Wrong key, tampered or malformed: never show it.

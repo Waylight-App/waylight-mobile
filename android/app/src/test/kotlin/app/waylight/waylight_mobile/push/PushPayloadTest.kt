@@ -23,6 +23,28 @@ class PushPayloadTest {
     }
 
     @Test
+    fun readsTheTopicAndPicksItsChannel() {
+        val topical = Base64.getDecoder().decode(
+            "AS6CRvSoauPBeT6UUryOUlS5QeEfqsv0sUgvxfDLE5nY68fVnGelpul8LtMfKBHGKUR7ltzS" +
+            "8T1uC4k8PGzttlG55npfIKUNXb7+Jw1sReRQ9uaOo1nZzheh5jMUoUrOqofc3SqObRv3hObk" +
+            "HPrs2bShgqUyb7+2iPPET0x0n1psrjV/IyXp/h2dOP9E+6ZkVKPa8QN9xRLERl4HDH/h9RBU" +
+            "LWwxdDs3DYswRPNww==",
+        )
+        val content = PushPayload.open(privateKey, topical)
+        assertEquals("Tomorrow: Biotonne", content?.title)
+        assertEquals("waylight://?widget=waste", content?.link)
+        assertEquals("waste", content?.topic)
+        assertEquals("waylight_waste", Notifications.channelFor(content?.topic))
+    }
+
+    @Test
+    fun messagesWithoutKnownTopicUseTheGeneralChannel() {
+        assertNull(PushPayload.open(privateKey, sealed)?.topic)
+        assertEquals("waylight", Notifications.channelFor(null))
+        assertEquals("waylight", Notifications.channelFor("unknown"))
+    }
+
+    @Test
     fun rejectsTamperedPayloads() {
         val tampered = sealed.copyOf().also { it[it.size - 1] = (it[it.size - 1].toInt() xor 1).toByte() }
         assertNull(PushPayload.open(privateKey, tampered))
