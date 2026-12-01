@@ -179,6 +179,9 @@ class FakeCalendarRepository with _Calls implements CalendarRepository {
   /// The agenda.
   List<CalendarEvent> events = [];
 
+  /// The error the agenda fails with, if any.
+  Exception? agendaFails;
+
   /// The writable calendars.
   List<WritableCalendar> calendars = const [
     WritableCalendar(id: 'c1', name: 'Family'),
@@ -191,7 +194,10 @@ class FakeCalendarRepository with _Calls implements CalendarRepository {
   Future<Result<List<CalendarEvent>>> agenda(
     ServerAddress server,
     int days,
-  ) async => Result.ok(events);
+  ) async => switch (agendaFails) {
+    final e? => Result.error(e),
+    null => Result.ok(events),
+  };
 
   @override
   Future<Result<List<WritableCalendar>>> writable(ServerAddress server) async =>

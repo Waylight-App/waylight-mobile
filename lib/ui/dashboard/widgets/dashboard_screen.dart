@@ -19,6 +19,7 @@ import 'package:waylight_mobile/ui/dashboard/view_models/arrange_view_model.dart
 import 'package:waylight_mobile/ui/dashboard/view_models/dashboard_view_model.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/arrange_view.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/attention_strip.dart';
+import 'package:waylight_mobile/ui/dashboard/widgets/home_agenda.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/section_header.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/widget_card.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/widget_detail_sheet.dart';
@@ -103,6 +104,7 @@ class DashboardScreen extends StatelessWidget {
                   setUpNeedOf: viewModel.setUpNeedOf,
                   hidden: viewModel.isEmptyWidget,
                   attention: viewModel.attentionOf(tab),
+                  agenda: viewModel.isHome(tab),
                   onArrange: tab.mine && !viewModel.simpleView
                       ? () => _arrange(context, tab)
                       : null,
@@ -267,6 +269,7 @@ class TabPage extends StatelessWidget {
     this.hidden,
     this.readOnly = false,
     this.attention = const [],
+    this.agenda = false,
     this.favourites = const [],
     this.isCollapsed,
     this.onToggleSection,
@@ -287,6 +290,10 @@ class TabPage extends StatelessWidget {
 
   /// What needs attention now on this tab (#335), shown above the widgets.
   final List<AttentionStripEntry> attention;
+
+  /// Whether to show today's and tomorrow's appointments (#350): on the
+  /// home tab, below the attention strip and above the favourites.
+  final bool agenda;
 
   /// The favourites of every tab (#333), shown first in their own section
   /// with the sizes they have on their tabs; empty on all tabs but home.
@@ -521,6 +528,7 @@ class TabPage extends StatelessWidget {
           entries: attention,
           onOpen: (widget) => _openTile(context, widget),
         ),
+      if (agenda && !readOnly) HomeAgenda(webUrl: webUrl),
       if (favourites.isNotEmpty) ...[
         Semantics(
           header: true,

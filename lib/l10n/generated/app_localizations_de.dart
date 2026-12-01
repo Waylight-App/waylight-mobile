@@ -412,6 +412,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setUpAction => 'Einrichten';
 
   @override
+  String get homeAgendaTitle => 'Termine';
+
+  @override
+  String get homeAgendaEmpty => 'Heute und morgen stehen keine Termine an.';
+
+  @override
+  String get homeAgendaNoCalendar =>
+      'Es ist noch kein Kalender verbunden. Verbinde einen in der Weboberfläche, dann siehst du deine Termine hier.';
+
+  @override
   String get setUpMissing => 'Dieses Widget ist noch nicht eingerichtet.';
 
   @override

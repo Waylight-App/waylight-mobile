@@ -410,6 +410,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setUpAction => 'Set up';
 
   @override
+  String get homeAgendaTitle => 'Appointments';
+
+  @override
+  String get homeAgendaEmpty => 'No appointments today or tomorrow.';
+
+  @override
+  String get homeAgendaNoCalendar =>
+      'No calendar is connected yet. Connect one in the web interface to see your appointments here.';
+
+  @override
   String get setUpMissing => 'This widget is not set up yet.';
 
   @override

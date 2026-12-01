@@ -794,6 +794,24 @@ abstract class AppLocalizations {
   /// **'Set up'**
   String get setUpAction;
 
+  /// Title of the block with today's and tomorrow's appointments on the home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get homeAgendaTitle;
+
+  /// Home tab: nothing in the calendar for today and tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments today or tomorrow.'**
+  String get homeAgendaEmpty;
+
+  /// Home tab: the account has no calendar; the button next to it opens the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'No calendar is connected yet. Connect one in the web interface to see your appointments here.'**
+  String get homeAgendaNoCalendar;
+
   /// Fallback sentence on a widget that misses its settings, when the server gives no reason.
   ///
   /// In en, this message translates to:
