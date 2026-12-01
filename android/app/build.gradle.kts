@@ -71,7 +71,7 @@ flutter {
 dependencies {
     // Refresh of the home screen widgets while the app is closed (ADR 0009):
     // the platform's scheduler, which respects Doze and battery limits.
-    implementation("androidx.work:work-runtime:2.10.0")
+    implementation("androidx.work:work-runtime:2.12.0")
     // X25519 for decrypting push messages below Android 13 (ADR 0008); an
     // offline crypto library without network access.
     implementation("com.google.crypto.tink:tink-android:1.24.0")
