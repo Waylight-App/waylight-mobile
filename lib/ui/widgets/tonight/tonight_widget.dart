@@ -8,6 +8,7 @@ import 'package:waylight_mobile/domain/models/tonight.dart';
 import 'package:waylight_mobile/domain/models/weather.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
+import 'package:waylight_mobile/ui/core/widgets/rows.dart';
 import 'package:waylight_mobile/ui/core/widgets/view_model_host.dart';
 import 'package:waylight_mobile/ui/core/widgets/widget_frame.dart';
 import 'package:waylight_mobile/ui/core/widgets/widget_preview.dart';
@@ -209,13 +210,7 @@ class _Line extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: Dimens.gapTiny),
     child: Row(
       children: [
-        ExcludeSemantics(
-          child: Icon(
-            icon,
-            size: Dimens.iconSmall,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
+        RowIcon(icon),
         const SizedBox(width: Dimens.gapSmall),
         Expanded(child: Text(text)),
       ],
