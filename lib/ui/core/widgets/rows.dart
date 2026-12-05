@@ -208,9 +208,17 @@ class MeterRow extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: Text(label)),
-                Text(
-                  detail == null ? value : '$value · $detail',
-                  style: theme.textTheme.bodySmall,
+                const SizedBox(width: Dimens.gapSmall),
+                // Binary units ("476 GiB") are longer; a narrow tile shortens
+                // the detail instead of overflowing.
+                Flexible(
+                  child: Text(
+                    detail == null ? value : '$value · $detail',
+                    style: theme.textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                  ),
                 ),
               ],
             ),

@@ -1637,7 +1637,7 @@ abstract class AppLocalizations {
   /// Forecast when a disk is full.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =1{full in 1 day} other{full in {days} days}}'**
+  /// **'full in {days, plural, =1{1 day} other{{days} days}}'**
   String systemFullIn(int days);
 
   /// Date of the last successful run.
@@ -2573,7 +2573,7 @@ abstract class AppLocalizations {
   /// Pauses DNS blocking.
   ///
   /// In en, this message translates to:
-  /// **'{minutes, plural, =1{Pause for 1 minute} other{Pause for {minutes} minutes}}'**
+  /// **'Pause for {minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
   String dnsFilterPause(int minutes);
 
   /// Spoken label of a warning.

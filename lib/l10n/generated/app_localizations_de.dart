@@ -901,10 +901,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'voll in $days Tagen',
-      one: 'voll in 1 Tag',
+      other: '$days Tagen',
+      one: '1 Tag',
     );
-    return '$_temp0';
+    return 'voll in $_temp0';
   }
 
   @override
@@ -1467,10 +1467,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes Minuten pausieren',
-      one: '1 Minute pausieren',
+      other: '$minutes Minuten',
+      one: '1 Minute',
     );
-    return '$_temp0';
+    return '$_temp0 pausieren';
   }
 
   @override
