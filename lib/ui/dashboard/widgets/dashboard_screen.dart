@@ -748,30 +748,19 @@ class _ArrangeScaffold extends StatelessWidget {
           child: Scaffold(
             appBar: AppBar(
               automaticallyImplyLeading: false,
-              leadingWidth: 160,
-              leading: Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  start: Dimens.gapSmall,
-                ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    key: const ValueKey('editTab.add'),
-                    icon: const Icon(Icons.add),
-                    label: Text(
-                      l10n.galleryOpen,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    onPressed: busy
-                        ? null
-                        : () => WidgetGallerySheet.show(
-                            context,
-                            viewModel: arranging,
-                            registry: registry,
-                          ).ignore(),
-                  ),
-                ),
+              // Icon only, so the tab name keeps the room of the title even
+              // with large text (#376).
+              leading: IconButton(
+                key: const ValueKey('editTab.add'),
+                tooltip: l10n.galleryOpen,
+                icon: const Icon(Icons.add),
+                onPressed: busy
+                    ? null
+                    : () => WidgetGallerySheet.show(
+                        context,
+                        viewModel: arranging,
+                        registry: registry,
+                      ).ignore(),
               ),
               centerTitle: true,
               title: Text(

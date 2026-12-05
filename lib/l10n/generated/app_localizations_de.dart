@@ -2977,4 +2977,184 @@ class AppLocalizationsDe extends AppLocalizations {
   String tonightSunset(String time) {
     return 'Sonnenuntergang $time';
   }
+
+  @override
+  String get widgetKindAdguard => 'AdGuard Home / Pi-hole';
+
+  @override
+  String get widgetKindApiwidget => 'JSON-API';
+
+  @override
+  String get widgetKindArr => 'Sonarr / Radarr';
+
+  @override
+  String get widgetKindBackupHealth => 'Waylight-Sicherung';
+
+  @override
+  String get widgetKindBackupStatus => 'Backups';
+
+  @override
+  String get widgetKindBirthdays => 'Geburtstage';
+
+  @override
+  String get widgetKindBoard => 'Familien-Pinnwand';
+
+  @override
+  String get widgetKindBookmarks => 'Lesezeichen';
+
+  @override
+  String get widgetKindBriefing => 'Tages-Briefing';
+
+  @override
+  String get widgetKindCalendar => 'Kalender';
+
+  @override
+  String get widgetKindChores => 'Haushaltsplan';
+
+  @override
+  String get widgetKindClock => 'Uhr';
+
+  @override
+  String get widgetKindContracts => 'Verträge';
+
+  @override
+  String get widgetKindCountdown => 'Countdowns';
+
+  @override
+  String get widgetKindDiskhealth => 'Laufwerkszustand';
+
+  @override
+  String get widgetKindDocker => 'Docker';
+
+  @override
+  String get widgetKindDocuments => 'Garantie und Dokumente';
+
+  @override
+  String get widgetKindDrop => 'Ablage';
+
+  @override
+  String get widgetKindElectricity => 'Strompreise';
+
+  @override
+  String get widgetKindFocus => 'Fokus-Timer';
+
+  @override
+  String get widgetKindFritzbox => 'FRITZ!Box-Internet';
+
+  @override
+  String get widgetKindFuel => 'Spritpreise';
+
+  @override
+  String get widgetKindGamedeals => 'Spiele-Angebote';
+
+  @override
+  String get widgetKindGifts => 'Geschenkideen';
+
+  @override
+  String get widgetKindGrafanaAlerts => 'Grafana-Alarme';
+
+  @override
+  String get widgetKindGrafanaPanel => 'Grafana-Panel';
+
+  @override
+  String get widgetKindHabits => 'Gewohnheiten';
+
+  @override
+  String get widgetKindHolidays => 'Feiertage';
+
+  @override
+  String get widgetKindImmich => 'Immich';
+
+  @override
+  String get widgetKindMail => 'E-Mail';
+
+  @override
+  String get widgetKindMarkets => 'Märkte';
+
+  @override
+  String get widgetKindMeals => 'Essensplan';
+
+  @override
+  String get widgetKindMedia => 'Medienserver';
+
+  @override
+  String get widgetKindMeters => 'Zählerstände';
+
+  @override
+  String get widgetKindNextcloud => 'Nextcloud';
+
+  @override
+  String get widgetKindNotes => 'Notizen';
+
+  @override
+  String get widgetKindParcels => 'Pakete';
+
+  @override
+  String get widgetKindPhonelist => 'Telefonliste';
+
+  @override
+  String get widgetKindProxmox => 'Proxmox VE';
+
+  @override
+  String get widgetKindQuicklinks => 'Schnellzugriff';
+
+  @override
+  String get widgetKindRadar => 'Regenradar';
+
+  @override
+  String get widgetKindReadlater => 'Später lesen';
+
+  @override
+  String get widgetKindReleases => 'Neuerscheinungen';
+
+  @override
+  String get widgetKindRss => 'Nachrichten';
+
+  @override
+  String get widgetKindServices => 'Dienste';
+
+  @override
+  String get widgetKindShopping => 'Einkaufsliste';
+
+  @override
+  String get widgetKindSmarthome => 'Smart Home';
+
+  @override
+  String get widgetKindSpace => 'Raumfahrt';
+
+  @override
+  String get widgetKindSpeedtest => 'Internetgeschwindigkeit';
+
+  @override
+  String get widgetKindSports => 'Sport';
+
+  @override
+  String get widgetKindStatusOverview => 'Statusübersicht';
+
+  @override
+  String get widgetKindStudy => 'Studienfortschritt';
+
+  @override
+  String get widgetKindSystem => 'System';
+
+  @override
+  String get widgetKindTimeline => 'Zeitleiste';
+
+  @override
+  String get widgetKindTodos => 'To-dos';
+
+  @override
+  String get widgetKindTonight => 'Heute Abend';
+
+  @override
+  String get widgetKindTransit => 'Abfahrten';
+
+  @override
+  String get widgetKindWaste => 'Abfuhrkalender';
+
+  @override
+  String get widgetKindWeather => 'Wetter';
+
+  @override
+  String get widgetKindWireguard => 'WireGuard';
 }

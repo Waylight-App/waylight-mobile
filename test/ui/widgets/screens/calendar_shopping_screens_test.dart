@@ -11,6 +11,7 @@ import 'package:waylight_mobile/data/repositories/server/server_repository.dart'
 import 'package:waylight_mobile/data/repositories/shopping/shopping_repository.dart';
 import 'package:waylight_mobile/data/repositories/shopping/shopping_repository_remote.dart';
 import 'package:waylight_mobile/data/repositories/widget_data/queries/information.dart';
+import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/information.dart';
 import 'package:waylight_mobile/domain/models/shopping.dart';
 import 'package:waylight_mobile/ui/widgets/calendar/calendar_screen.dart';
@@ -75,6 +76,22 @@ void main() {
     expect(calendar.created.single.summary, 'Dentist');
     expect(calendar.created.single.calendarId, 'c1');
     expect(find.text(l10nEn.calendarEventAdded('Dentist')), findsOneWidget);
+  });
+
+  testWidgets('without a connected calendar the agenda says so (#378)', (
+    tester,
+  ) async {
+    final calendar = FakeCalendarRepository()
+      ..agendaFails = const ApiException(ApiFailure.notFound, statusCode: 404);
+    final vm = CalendarViewModel(
+      serverRepository: servers,
+      calendarRepository: calendar,
+    );
+    addTearDown(vm.dispose);
+    await tester.pumpScreen(CalendarScreen(viewModel: vm));
+    await tester.pumpAndSettle();
+    expect(find.text(l10nEn.homeAgendaNoCalendar), findsOneWidget);
+    expect(find.text(l10nEn.errorNotFound), findsNothing);
   });
 
   testWidgets('read-only calendars offer no new event', (tester) async {
