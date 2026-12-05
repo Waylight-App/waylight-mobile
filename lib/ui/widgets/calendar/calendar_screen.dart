@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/information.dart';
 import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
@@ -73,9 +74,16 @@ class _Agenda extends StatelessWidget {
       return const Center(child: CircularProgressIndicator());
     }
     if (load.result case Error(:final error) when viewModel.events.isEmpty) {
+      // The server answers 404 while no calendar is connected (#378).
+      final notConnected =
+          error is ApiException && error.failure == ApiFailure.notFound;
       return ListView(
         padding: const EdgeInsets.all(Dimens.gap),
-        children: [Text(l10n.errorMessage(error))],
+        children: [
+          Text(
+            notConnected ? l10n.homeAgendaNoCalendar : l10n.errorMessage(error),
+          ),
+        ],
       );
     }
     if (viewModel.events.isEmpty) {

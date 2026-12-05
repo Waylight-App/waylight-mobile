@@ -5095,6 +5095,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get editTabUndo;
+
+  /// Name of the adguard widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'AdGuard Home / Pi-hole'**
+  String get widgetKindAdguard;
+
+  /// Name of the apiwidget widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON API'**
+  String get widgetKindApiwidget;
+
+  /// Name of the arr widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Sonarr / Radarr'**
+  String get widgetKindArr;
+
+  /// Name of the backup-health widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Waylight backup'**
+  String get widgetKindBackupHealth;
+
+  /// Name of the backup-status widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get widgetKindBackupStatus;
+
+  /// Name of the birthdays widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays'**
+  String get widgetKindBirthdays;
+
+  /// Name of the board widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Family board'**
+  String get widgetKindBoard;
+
+  /// Name of the bookmarks widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get widgetKindBookmarks;
+
+  /// Name of the briefing widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily briefing'**
+  String get widgetKindBriefing;
+
+  /// Name of the calendar widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get widgetKindCalendar;
+
+  /// Name of the chores widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Chores'**
+  String get widgetKindChores;
+
+  /// Name of the clock widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get widgetKindClock;
+
+  /// Name of the contracts widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get widgetKindContracts;
+
+  /// Name of the countdown widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdowns'**
+  String get widgetKindCountdown;
+
+  /// Name of the diskhealth widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Disk health'**
+  String get widgetKindDiskhealth;
+
+  /// Name of the docker widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Docker'**
+  String get widgetKindDocker;
+
+  /// Name of the documents widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty and documents'**
+  String get widgetKindDocuments;
+
+  /// Name of the drop widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop zone'**
+  String get widgetKindDrop;
+
+  /// Name of the electricity widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity prices'**
+  String get widgetKindElectricity;
+
+  /// Name of the focus widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get widgetKindFocus;
+
+  /// Name of the fritzbox widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'FRITZ!Box internet'**
+  String get widgetKindFritzbox;
+
+  /// Name of the fuel widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel prices'**
+  String get widgetKindFuel;
+
+  /// Name of the gamedeals widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Game deals'**
+  String get widgetKindGamedeals;
+
+  /// Name of the gifts widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift ideas'**
+  String get widgetKindGifts;
+
+  /// Name of the grafana-alerts widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Grafana alerts'**
+  String get widgetKindGrafanaAlerts;
+
+  /// Name of the grafana-panel widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Grafana panel'**
+  String get widgetKindGrafanaPanel;
+
+  /// Name of the habits widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get widgetKindHabits;
+
+  /// Name of the holidays widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays'**
+  String get widgetKindHolidays;
+
+  /// Name of the immich widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Immich'**
+  String get widgetKindImmich;
+
+  /// Name of the mail widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Mail'**
+  String get widgetKindMail;
+
+  /// Name of the markets widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Markets'**
+  String get widgetKindMarkets;
+
+  /// Name of the meals widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get widgetKindMeals;
+
+  /// Name of the media widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Media server'**
+  String get widgetKindMedia;
+
+  /// Name of the meters widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings'**
+  String get widgetKindMeters;
+
+  /// Name of the nextcloud widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Nextcloud'**
+  String get widgetKindNextcloud;
+
+  /// Name of the notes widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get widgetKindNotes;
+
+  /// Name of the parcels widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcels'**
+  String get widgetKindParcels;
+
+  /// Name of the phonelist widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone list'**
+  String get widgetKindPhonelist;
+
+  /// Name of the proxmox widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxmox VE'**
+  String get widgetKindProxmox;
+
+  /// Name of the quicklinks widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick links'**
+  String get widgetKindQuicklinks;
+
+  /// Name of the radar widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain radar'**
+  String get widgetKindRadar;
+
+  /// Name of the readlater widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Read later'**
+  String get widgetKindReadlater;
+
+  /// Name of the releases widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'New releases'**
+  String get widgetKindReleases;
+
+  /// Name of the rss widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get widgetKindRss;
+
+  /// Name of the services widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get widgetKindServices;
+
+  /// Name of the shopping widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get widgetKindShopping;
+
+  /// Name of the smarthome widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart home'**
+  String get widgetKindSmarthome;
+
+  /// Name of the space widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get widgetKindSpace;
+
+  /// Name of the speedtest widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet speed'**
+  String get widgetKindSpeedtest;
+
+  /// Name of the sports widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get widgetKindSports;
+
+  /// Name of the status-overview widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Status overview'**
+  String get widgetKindStatusOverview;
+
+  /// Name of the study widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Study progress'**
+  String get widgetKindStudy;
+
+  /// Name of the system widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get widgetKindSystem;
+
+  /// Name of the timeline widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get widgetKindTimeline;
+
+  /// Name of the todos widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get widgetKindTodos;
+
+  /// Name of the tonight widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get widgetKindTonight;
+
+  /// Name of the transit widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Departures'**
+  String get widgetKindTransit;
+
+  /// Name of the waste widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Waste collection'**
+  String get widgetKindWaste;
+
+  /// Name of the weather widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get widgetKindWeather;
+
+  /// Name of the wireguard widget in the gallery, as in the web interface.
+  ///
+  /// In en, this message translates to:
+  /// **'WireGuard'**
+  String get widgetKindWireguard;
 }
 
 class _AppLocalizationsDelegate

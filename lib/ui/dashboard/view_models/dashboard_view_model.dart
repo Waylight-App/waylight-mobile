@@ -281,6 +281,7 @@ class DashboardViewModel extends ChangeNotifier {
       tab: tab,
       serverRepository: _serverRepository,
       dashboardRepository: _dashboardRepository,
+      setUpNeedOf: setUpNeedOf,
     );
     notifyListeners();
   }

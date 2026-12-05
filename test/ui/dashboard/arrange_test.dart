@@ -15,6 +15,7 @@ import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/widget_registry.dart';
 import 'package:waylight_mobile/ui/dashboard/view_models/arrange_view_model.dart';
 import 'package:waylight_mobile/ui/dashboard/view_models/dashboard_view_model.dart';
+import 'package:waylight_mobile/ui/dashboard/widgets/arrange_view.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/dashboard_screen.dart';
 import 'package:waylight_mobile/ui/dashboard/widgets/widget_card.dart';
 import 'package:waylight_mobile/utils/result.dart';
@@ -148,7 +149,10 @@ void main() {
   group('view model', () {
     late FakeDashboardRepository dashboards;
 
-    ArrangeViewModel arrange({bool connected = true}) {
+    ArrangeViewModel arrange({
+      bool connected = true,
+      String? Function(WidgetPlacement widget)? setUpNeedOf,
+    }) {
       dashboards = FakeDashboardRepository();
       return ArrangeViewModel(
         tab: parseDashboard(json)!.tabs.first,
@@ -156,8 +160,26 @@ void main() {
           current: connected ? testServer() : null,
         ),
         dashboardRepository: dashboards,
+        setUpNeedOf: setUpNeedOf,
       );
     }
+
+    testWidgets('previews show the set-up card of the dashboard (#378)', (
+      tester,
+    ) async {
+      final viewModel = arrange(
+        setUpNeedOf: (w) => w.id == 'b' ? 'Not configured yet.' : null,
+      );
+      addTearDown(viewModel.dispose);
+      await tester.pumpScreen(
+        ArrangeView(viewModel: viewModel, registry: const WidgetRegistry({})),
+      );
+      // The tiles wiggle for as long as the edit mode lasts.
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.byType(SetUpCard), findsOneWidget);
+      expect(find.text('Not configured yet.'), findsOneWidget);
+    });
 
     test('moves onto another widget and by one place', () {
       final viewModel = arrange();
@@ -688,7 +710,10 @@ void main() {
 
         expect(
           find.bySemanticsLabel(
-            l10nEn.galleryAddSized('Todos', l10nEn.widgetSizeStrip),
+            l10nEn.galleryAddSized(
+              l10nEn.widgetKindTodos,
+              l10nEn.widgetSizeStrip,
+            ),
           ),
           findsOneWidget,
         );

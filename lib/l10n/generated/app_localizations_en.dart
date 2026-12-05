@@ -2923,4 +2923,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editTabUndo => 'Undo';
+
+  @override
+  String get widgetKindAdguard => 'AdGuard Home / Pi-hole';
+
+  @override
+  String get widgetKindApiwidget => 'JSON API';
+
+  @override
+  String get widgetKindArr => 'Sonarr / Radarr';
+
+  @override
+  String get widgetKindBackupHealth => 'Waylight backup';
+
+  @override
+  String get widgetKindBackupStatus => 'Backups';
+
+  @override
+  String get widgetKindBirthdays => 'Birthdays';
+
+  @override
+  String get widgetKindBoard => 'Family board';
+
+  @override
+  String get widgetKindBookmarks => 'Bookmarks';
+
+  @override
+  String get widgetKindBriefing => 'Daily briefing';
+
+  @override
+  String get widgetKindCalendar => 'Calendar';
+
+  @override
+  String get widgetKindChores => 'Chores';
+
+  @override
+  String get widgetKindClock => 'Clock';
+
+  @override
+  String get widgetKindContracts => 'Contracts';
+
+  @override
+  String get widgetKindCountdown => 'Countdowns';
+
+  @override
+  String get widgetKindDiskhealth => 'Disk health';
+
+  @override
+  String get widgetKindDocker => 'Docker';
+
+  @override
+  String get widgetKindDocuments => 'Warranty and documents';
+
+  @override
+  String get widgetKindDrop => 'Drop zone';
+
+  @override
+  String get widgetKindElectricity => 'Electricity prices';
+
+  @override
+  String get widgetKindFocus => 'Focus timer';
+
+  @override
+  String get widgetKindFritzbox => 'FRITZ!Box internet';
+
+  @override
+  String get widgetKindFuel => 'Fuel prices';
+
+  @override
+  String get widgetKindGamedeals => 'Game deals';
+
+  @override
+  String get widgetKindGifts => 'Gift ideas';
+
+  @override
+  String get widgetKindGrafanaAlerts => 'Grafana alerts';
+
+  @override
+  String get widgetKindGrafanaPanel => 'Grafana panel';
+
+  @override
+  String get widgetKindHabits => 'Habits';
+
+  @override
+  String get widgetKindHolidays => 'Holidays';
+
+  @override
+  String get widgetKindImmich => 'Immich';
+
+  @override
+  String get widgetKindMail => 'Mail';
+
+  @override
+  String get widgetKindMarkets => 'Markets';
+
+  @override
+  String get widgetKindMeals => 'Meal plan';
+
+  @override
+  String get widgetKindMedia => 'Media server';
+
+  @override
+  String get widgetKindMeters => 'Meter readings';
+
+  @override
+  String get widgetKindNextcloud => 'Nextcloud';
+
+  @override
+  String get widgetKindNotes => 'Notes';
+
+  @override
+  String get widgetKindParcels => 'Parcels';
+
+  @override
+  String get widgetKindPhonelist => 'Phone list';
+
+  @override
+  String get widgetKindProxmox => 'Proxmox VE';
+
+  @override
+  String get widgetKindQuicklinks => 'Quick links';
+
+  @override
+  String get widgetKindRadar => 'Rain radar';
+
+  @override
+  String get widgetKindReadlater => 'Read later';
+
+  @override
+  String get widgetKindReleases => 'New releases';
+
+  @override
+  String get widgetKindRss => 'News';
+
+  @override
+  String get widgetKindServices => 'Services';
+
+  @override
+  String get widgetKindShopping => 'Shopping list';
+
+  @override
+  String get widgetKindSmarthome => 'Smart home';
+
+  @override
+  String get widgetKindSpace => 'Space';
+
+  @override
+  String get widgetKindSpeedtest => 'Internet speed';
+
+  @override
+  String get widgetKindSports => 'Sports';
+
+  @override
+  String get widgetKindStatusOverview => 'Status overview';
+
+  @override
+  String get widgetKindStudy => 'Study progress';
+
+  @override
+  String get widgetKindSystem => 'System';
+
+  @override
+  String get widgetKindTimeline => 'Timeline';
+
+  @override
+  String get widgetKindTodos => 'To-dos';
+
+  @override
+  String get widgetKindTonight => 'Tonight';
+
+  @override
+  String get widgetKindTransit => 'Departures';
+
+  @override
+  String get widgetKindWaste => 'Waste collection';
+
+  @override
+  String get widgetKindWeather => 'Weather';
+
+  @override
+  String get widgetKindWireguard => 'WireGuard';
 }
