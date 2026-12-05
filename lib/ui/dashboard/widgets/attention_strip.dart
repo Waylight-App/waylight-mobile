@@ -4,6 +4,7 @@ import 'package:waylight_mobile/domain/models/dashboard.dart';
 import 'package:waylight_mobile/ui/core/compact_texts.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
+import 'package:waylight_mobile/ui/core/widget_titles.dart';
 import 'package:waylight_mobile/ui/core/widgets/rows.dart';
 import 'package:waylight_mobile/ui/dashboard/view_models/dashboard_view_model.dart';
 
@@ -17,6 +18,22 @@ class AttentionStrip extends StatelessWidget {
     required this.onOpen,
     super.key,
   });
+
+  /// Widget kinds whose entries are reminders of everyday things (open
+  /// to-dos, tomorrow's waste collection): they get a neutral note, while
+  /// "Warning" stays for checks that need action.
+  static const Set<String> routineKinds = {
+    'birthdays',
+    'calendar',
+    'chores',
+    'contracts',
+    'countdown',
+    'habits',
+    'meals',
+    'shopping',
+    'todos',
+    'waste',
+  };
 
   /// What needs attention, most urgent first.
   final List<AttentionStripEntry> entries;
@@ -67,15 +84,18 @@ class AttentionStrip extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final problem = entry.level == CompactLevel.problem;
-    final tone = problem ? Tone.critical : Tone.warning;
+    final routine = !problem && routineKinds.contains(entry.widget.kind);
+    final tone = problem
+        ? Tone.critical
+        : (routine ? Tone.neutral : Tone.warning);
     final word = problem
         ? l10n.attentionLevelProblem
-        : l10n.attentionLevelWarning;
+        : (routine ? l10n.attentionLevelNote : l10n.attentionLevelWarning);
     final text = switch (entry.text) {
       final text? => compactTextOf(l10n, text),
       null => l10n.attentionBroken,
     };
-    final title = entry.widget.displayTitle;
+    final title = widgetTitle(l10n, entry.widget);
     return Semantics(
       button: true,
       label: '$word, $title: $text',

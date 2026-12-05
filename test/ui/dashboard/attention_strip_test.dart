@@ -113,7 +113,9 @@ void main() {
     expect(find.textContaining('2 due today'), findsNothing);
     expect(find.text(l10nEn.attentionStripMore(1)), findsOneWidget);
     expect(find.text(l10nEn.attentionLevelProblem), findsNWidgets(2));
-    expect(find.text(l10nEn.attentionLevelWarning), findsOneWidget);
+    // To-dos are an everyday reminder, not a warning (#369).
+    expect(find.text(l10nEn.attentionLevelNote), findsOneWidget);
+    expect(find.text(l10nEn.attentionLevelWarning), findsNothing);
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 

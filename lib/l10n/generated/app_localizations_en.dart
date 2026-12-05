@@ -357,6 +357,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attentionLevelWarning => 'Warning';
 
   @override
+  String get attentionLevelNote => 'Note';
+
+  @override
   String attentionStripMore(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -455,7 +458,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wasteInDays(int days) {
-    return 'in $days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -624,7 +633,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardDemo =>
-      'This is the public demo. Its data is reset every hour.';
+      'This is a demo: try everything. Changes are reset regularly.';
+
+  @override
+  String get dashboardDemoHide => 'Hide notice';
 
   @override
   String get errorConflict =>
@@ -884,7 +896,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String systemFullIn(int days) {
-    return 'full in $days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'full in $days days',
+      one: 'full in 1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1252,7 +1270,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String habitsStreak(int current, int best) {
-    return '$current days in a row · best $best';
+    String _temp0 = intl.Intl.pluralLogic(
+      current,
+      locale: localeName,
+      other: '$current days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0 · best $best';
   }
 
   @override
@@ -1389,7 +1413,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String focusToday(int minutes, int sessions) {
-    return 'Today: $minutes min in $sessions sessions';
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    return 'Today: $minutes min in $_temp0';
   }
 
   @override
@@ -1432,7 +1462,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dnsFilterPause(int minutes) {
-    return 'Pause for $minutes minutes';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Pause for $minutes minutes',
+      one: 'Pause for 1 minute',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2613,6 +2649,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Get reminders and messages from your Waylight on this phone.';
 
   @override
+  String get firstStartPushHint =>
+      'End-to-end encrypted through the Waylight relay, without Google. The details are under Settings → Notifications & reminders.';
+
+  @override
   String get firstStartLockText =>
       'Ask for your fingerprint, face or device PIN whenever the app opens.';
 
@@ -2622,6 +2662,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get firstStartAddressesText =>
       'Does your Waylight have a second address, for example one in the home network and one for on the go? Add it here and the app uses whichever answers.';
+
+  @override
+  String get firstStartAddressField => 'Second address';
 
   @override
   String get firstStartLookText => 'Light, dark or as the system.';
