@@ -19,6 +19,7 @@ class ArrangeViewModel extends ChangeNotifier {
     required DashboardTab tab,
     required this._serverRepository,
     required this._dashboardRepository,
+    this.setUpNeedOf,
   }) : tabId = tab.id,
        name = tab.name,
        _items = List.unmodifiable(tab.layout),
@@ -31,6 +32,10 @@ class ArrangeViewModel extends ChangeNotifier {
 
   /// The tab being arranged.
   final String tabId;
+
+  /// What a widget misses according to the server, so the previews show the
+  /// same set-up card as the dashboard (#378).
+  final String? Function(WidgetPlacement widget)? setUpNeedOf;
 
   /// The name of the tab.
   final String name;

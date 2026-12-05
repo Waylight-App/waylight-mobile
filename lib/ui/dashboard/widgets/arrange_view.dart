@@ -6,12 +6,14 @@ import 'package:waylight_mobile/domain/models/dashboard.dart';
 import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
+import 'package:waylight_mobile/ui/core/widget_kind_names.dart';
 import 'package:waylight_mobile/ui/core/widget_registry.dart';
 import 'package:waylight_mobile/ui/core/widget_size_scope.dart';
 import 'package:waylight_mobile/ui/core/widgets/message_banner.dart';
 import 'package:waylight_mobile/ui/core/widgets/section_card.dart';
 import 'package:waylight_mobile/ui/core/widgets/sized_grid.dart';
 import 'package:waylight_mobile/ui/dashboard/view_models/arrange_view_model.dart';
+import 'package:waylight_mobile/ui/dashboard/widgets/widget_card.dart';
 import 'package:waylight_mobile/utils/result.dart';
 
 /// The edit mode of a tab, in place of its page on the dashboard (#209,
@@ -211,73 +213,67 @@ class _ArrangeTile extends StatelessWidget {
     final title = item.widget.displayTitle;
     // Narrow tiles show only the icon of the size button.
     final narrow = size.width < 200 || size.height < 100;
-    final tile = Stack(
-      children: [
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimens.radiusCard),
-              border: Border.all(color: colors.outlineVariant, width: 2),
+    final sizeButton = narrow
+        ? IconButton.filledTonal(
+            key: ValueKey('editTab.size.$_id'),
+            tooltip: l10n.editTabSize(sizeName(l10n, item.size)),
+            icon: const Icon(Icons.open_in_full),
+            onPressed: () => _sheet(context),
+          )
+        : FilledButton.tonalIcon(
+            key: ValueKey('editTab.size.$_id'),
+            icon: const Icon(Icons.open_in_full, size: Dimens.iconSmall),
+            label: Text(sizeName(l10n, item.size)),
+            onPressed: () => _sheet(context),
+          );
+    // The controls get a row of their own above the preview, so they never
+    // cover the widget's title or content (#376).
+    final tile = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Dimens.radiusCard),
+        border: Border.all(color: colors.outlineVariant, width: 2),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: Dimens.tapTarget,
+            child: Row(
+              children: [
+                IconButton.filled(
+                  key: ValueKey('editTab.hide.$_id'),
+                  tooltip: l10n.editTabHide(title),
+                  style: IconButton.styleFrom(
+                    backgroundColor: colors.inverseSurface,
+                    foregroundColor: colors.onInverseSurface,
+                  ),
+                  icon: const Icon(Icons.remove),
+                  onPressed: () => viewModel.hide(_id),
+                ),
+                const Spacer(),
+                Flexible(child: sizeButton),
+                IconButton.filledTonal(
+                  key: ValueKey('editTab.favourite.$_id'),
+                  tooltip: item.favourite
+                      ? l10n.editTabUnfavourite(title)
+                      : l10n.editTabFavourite(title),
+                  isSelected: item.favourite,
+                  icon: const Icon(Icons.star_border),
+                  selectedIcon: const Icon(Icons.star),
+                  onPressed: () => viewModel.toggleFavourite(_id),
+                ),
+              ],
             ),
+          ),
+          Expanded(
             child: _Preview(
               item: item,
               registry: registry,
-              height: size.height,
+              height: max(0, size.height - Dimens.tapTarget),
+              setUpNeed: viewModel.setUpNeedOf?.call(item.widget),
             ),
           ),
-        ),
-        PositionedDirectional(
-          top: 0,
-          start: 0,
-          child: IconButton.filled(
-            key: ValueKey('editTab.hide.$_id'),
-            tooltip: l10n.editTabHide(title),
-            style: IconButton.styleFrom(
-              backgroundColor: colors.inverseSurface,
-              foregroundColor: colors.onInverseSurface,
-            ),
-            icon: const Icon(Icons.remove),
-            onPressed: () => viewModel.hide(_id),
-          ),
-        ),
-        PositionedDirectional(
-          top: 0,
-          end: 0,
-          child: IconButton.filledTonal(
-            key: ValueKey('editTab.favourite.$_id'),
-            tooltip: item.favourite
-                ? l10n.editTabUnfavourite(title)
-                : l10n.editTabFavourite(title),
-            isSelected: item.favourite,
-            icon: const Icon(Icons.star_border),
-            selectedIcon: const Icon(Icons.star),
-            onPressed: () => viewModel.toggleFavourite(_id),
-          ),
-        ),
-        PositionedDirectional(
-          bottom: 0,
-          end: 0,
-          child: narrow
-              ? IconButton.filledTonal(
-                  key: ValueKey('editTab.size.$_id'),
-                  tooltip: l10n.editTabSize(sizeName(l10n, item.size)),
-                  icon: const Icon(Icons.open_in_full),
-                  onPressed: () => _sheet(context),
-                )
-              : Padding(
-                  padding: const EdgeInsets.all(Dimens.gapSmall),
-                  child: FilledButton.tonalIcon(
-                    key: ValueKey('editTab.size.$_id'),
-                    icon: const Icon(
-                      Icons.open_in_full,
-                      size: Dimens.iconSmall,
-                    ),
-                    label: Text(sizeName(l10n, item.size)),
-                    onPressed: () => _sheet(context),
-                  ),
-                ),
-        ),
-      ],
+        ],
+      ),
     );
     return Semantics(
       container: true,
@@ -302,6 +298,7 @@ class _ArrangeTile extends StatelessWidget {
                 item: item,
                 registry: registry,
                 height: size.height,
+                setUpNeed: viewModel.setUpNeedOf?.call(item.widget),
               ),
             ),
           ),
@@ -337,11 +334,15 @@ class _Preview extends StatelessWidget {
     required this.item,
     required this.registry,
     required this.height,
+    this.setUpNeed,
   });
 
   final PhoneLayoutItem item;
   final WidgetRegistry registry;
   final double height;
+
+  /// What the widget misses according to the server, or `null`.
+  final String? setUpNeed;
 
   @override
   Widget build(BuildContext context) {
@@ -360,7 +361,9 @@ class _Preview extends StatelessWidget {
               constraints: BoxConstraints(minHeight: height),
               child: WidgetSizeScope(
                 size: _shownSize(item, registry),
-                child: builder == null
+                child: setUpNeed != null
+                    ? SetUpCard(widget: widget, message: setUpNeed!)
+                    : builder == null
                     ? SectionCard(
                         title: widget.displayTitle,
                         child: const SizedBox(),
@@ -627,7 +630,7 @@ class _WidgetGallerySheetState extends State<WidgetGallerySheet> {
     final l10n = context.l10n;
     final shown = [
       for (final kind in kinds)
-        if (_title(kind).toLowerCase().contains(_query)) kind,
+        if (widgetKindName(l10n, kind).toLowerCase().contains(_query)) kind,
     ];
     if (shown.isEmpty) return Text(l10n.galleryEmpty);
     final busy = widget.viewModel.add.running;
@@ -636,7 +639,7 @@ class _WidgetGallerySheetState extends State<WidgetGallerySheet> {
       itemCount: shown.length,
       itemBuilder: (context, i) {
         final kind = shown[i];
-        final title = _title(kind);
+        final title = widgetKindName(l10n, kind);
         return Padding(
           key: ValueKey('gallery.$kind'),
           padding: const EdgeInsets.only(bottom: Dimens.gap),
@@ -676,9 +679,6 @@ class _WidgetGallerySheetState extends State<WidgetGallerySheet> {
       },
     );
   }
-
-  static String _title(String kind) =>
-      WidgetPlacement(id: '', kind: kind).displayTitle;
 }
 
 /// A small picture of a widget in one size, for the gallery (#227): the
