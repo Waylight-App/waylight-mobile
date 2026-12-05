@@ -7,6 +7,7 @@ import 'package:waylight_mobile/ui/attention/view_models/attention_view_model.da
 import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/link_opener.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
+import 'package:waylight_mobile/ui/core/server_texts.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
 import 'package:waylight_mobile/ui/core/widgets/form_page.dart';
 import 'package:waylight_mobile/ui/core/widgets/message_banner.dart';
@@ -186,7 +187,10 @@ class _Entry extends StatelessWidget {
                 ),
                 if (item.message.isNotEmpty)
                   Text(
-                    item.message,
+                    serverText(
+                      item.message,
+                      Localizations.localeOf(context).languageCode,
+                    ),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

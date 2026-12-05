@@ -6,6 +6,7 @@ import 'package:waylight_mobile/domain/models/home_server.dart';
 import 'package:waylight_mobile/routing/routes.dart';
 import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
+import 'package:waylight_mobile/ui/core/server_texts.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
 import 'package:waylight_mobile/ui/widgets/common/remote_widget.dart';
 import 'package:waylight_mobile/ui/widgets/common/widget_rows.dart';
@@ -93,7 +94,10 @@ class _TimelineScreenState extends State<TimelineScreen> {
                       },
                       label: e.severity,
                     ),
-                    title: e.message,
+                    title: serverText(
+                      e.message,
+                      Localizations.localeOf(context).languageCode,
+                    ),
                     subtitle: '${time.format(e.at.toLocal())} · ${e.subject}',
                     onTap: switch (widgetOfSource(e.source)) {
                       final kind? => () => context.go(

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:waylight_mobile/ui/core/localization.dart';
+import 'package:waylight_mobile/ui/core/server_texts.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
 
 /// What a widget misses and how to set it up (#230).
@@ -37,7 +38,10 @@ class SetUpPrompt extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              need.message,
+              serverText(
+                need.message,
+                Localizations.localeOf(context).languageCode,
+              ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall,
@@ -51,7 +55,12 @@ class SetUpPrompt extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(need.message),
+        Text(
+          serverText(
+            need.message,
+            Localizations.localeOf(context).languageCode,
+          ),
+        ),
         const SizedBox(height: Dimens.gapSmall),
         button,
       ],

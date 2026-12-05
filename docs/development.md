@@ -152,6 +152,19 @@ description or uses different placeholders.
 Adding a language: copy `app_de.arb` to `app_<code>.arb`, translate, run
 `make gen`. The test picks the new file up by itself.
 
+Messages of the server (not-configured states, timeline entries) arrive in
+English. Their German texts come from the server repository's catalogue,
+the one the web interface uses. After the server added or changed
+messages, regenerate the map from a checkout of it and commit the result:
+
+```sh
+dart run tool/gen_server_messages.dart ../waylight
+```
+
+This writes `lib/l10n/server_messages_de.g.dart`; `serverText()` in
+`lib/ui/core/server_texts.dart` looks texts up there. Messages missing
+from the map stay English.
+
 ## Troubleshooting
 
 - **"Run 'make gen' and commit the result"** in CI: the generated
