@@ -15,7 +15,10 @@ final class TonightOutlook {
   /// not cover stay `null`.
   factory TonightOutlook.of(Weather weather, DateTime now) {
     final today = DateTime(now.year, now.month, now.day);
-    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    // After midnight the coming morning is still on today's date.
+    final tomorrow = now.hour < morningStartHour
+        ? today
+        : DateTime(now.year, now.month, now.day + 1);
     final currentHour = DateTime(now.year, now.month, now.day, now.hour);
     final evening = [
       for (final h in weather.hours)
@@ -66,8 +69,8 @@ final class TonightOutlook {
   /// The rest of this evening; `null` once it is over or not forecast.
   final EveningOutlook? evening;
 
-  /// The lowest temperature of tomorrow between [morningStartHour] and
-  /// [morningEndHour].
+  /// The lowest temperature of the coming morning between
+  /// [morningStartHour] and [morningEndHour].
   final double? morning;
 
   /// Today's sunset while it is still ahead.

@@ -61,4 +61,16 @@ void main() {
     expect(o.frost, isTrue);
     expect(TonightOutlook.of(_weather(const []), now).isEmpty, isTrue);
   });
+
+  test('takes the coming morning after midnight', () {
+    final night = DateTime(2026, 12, 6, 1);
+    final o = TonightOutlook.of(
+      _weather([
+        _hour(DateTime(2026, 12, 6, 7), -2),
+        _hour(DateTime(2026, 12, 7, 7), 5),
+      ]),
+      night,
+    );
+    expect(o.morning, -2);
+  });
 }
