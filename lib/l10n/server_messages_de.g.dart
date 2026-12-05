@@ -366,7 +366,7 @@ const serverMessagesDe = <String, String>{
   "In Settings under Waste, add the calendar link of your town or upload its calendar file.": "Füge in den Einstellungen unter Abfall den Kalender-Link deiner Gemeinde hinzu oder lade ihre Kalenderdatei hoch.",
   "Invalid JSONPath {path}: {detail}": "Ungültiger JSONPath {path}: {detail}",
   "Invalid scope {scope}: use module:read or module:write.": "Ungültiger Bereich {scope}: bitte modul:read oder modul:write verwenden.",
-  "Invalid scope {scope}: use service:\\u003cname\\u003e, container:\\u003cname\\u003e or *.": "Ungültige Angabe {scope}: bitte service:<Name>, container:<Name> oder * verwenden.",
+  "Invalid scope {scope}: use service:<name>, container:<name> or *.": "Ungültige Angabe {scope}: bitte service:<Name>, container:<Name> oder * verwenden.",
   "Invalid value for {token}.": "Ungültiger Wert für {token}.",
   "Invite a member or a guest.": "Lade ein Mitglied oder einen Gast ein.",
   "It collects what the other widgets know. In Settings under Daily briefing you can have it sent to you each morning.": "Es sammelt, was die anderen Widgets wissen. In den Einstellungen unter Tages-Briefing kannst du es dir jeden Morgen schicken lassen.",

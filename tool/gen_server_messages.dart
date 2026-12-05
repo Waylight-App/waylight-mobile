@@ -20,8 +20,12 @@ Map<String, String> _read(Directory dir) {
   );
   for (final file in files) {
     for (final m in _entry.allMatches(file.readAsStringSync())) {
-      final raw = m.group(2) ?? m.group(3)!;
-      out[m.group(1)!] = raw.replaceAll(r"\'", "'").replaceAll(r'\"', '"');
+      // JSON decodes every escape of a TypeScript string (`\u003c`, `\n`);
+      // a single-quoted literal only needs its quotes swapped first.
+      final raw =
+          m.group(2) ??
+          m.group(3)!.replaceAll(r"\'", "'").replaceAll('"', r'\"');
+      out[m.group(1)!] = jsonDecode('"$raw"') as String;
     }
   }
   return out;
