@@ -49,7 +49,9 @@ class HolidaysWidget extends StatelessWidget {
             items: holidays.take(6).toList(),
             rowHeight: TileRows.twoLineRowHeight,
             rowBuilder: (context, h) => InfoRow(
-              leading: Text(h.school ? '🎒' : '📅', semanticsLabel: ''),
+              leading: RowIcon(
+                h.school ? Icons.school_outlined : Icons.event_outlined,
+              ),
               title: h.school ? h.name : holidayName(l10n, h.key),
               subtitle: h.start == h.end
                   ? shortDate(context, h.start)

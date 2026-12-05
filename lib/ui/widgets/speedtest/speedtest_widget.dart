@@ -49,19 +49,19 @@ class SpeedtestWidget extends StatelessWidget {
       return TileRows<Widget>(
         items: [
           InfoRow(
-            leading: const Text('⬇️', semanticsLabel: ''),
+            leading: const RowIcon(Icons.download_outlined),
             title: l10n.speedtestDownload,
             subtitle: avg((r) => r.downloadMbps),
             trailing: '${latest.downloadMbps.round()} Mbit/s',
           ),
           InfoRow(
-            leading: const Text('⬆️', semanticsLabel: ''),
+            leading: const RowIcon(Icons.upload_outlined),
             title: l10n.speedtestUpload,
             subtitle: avg((r) => r.uploadMbps),
             trailing: '${latest.uploadMbps.round()} Mbit/s',
           ),
           InfoRow(
-            leading: const Text('⏱️', semanticsLabel: ''),
+            leading: const RowIcon(Icons.timer_outlined),
             title: l10n.speedtestPing,
             trailing: '${latest.pingMs.round()} ms',
           ),

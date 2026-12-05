@@ -27,8 +27,32 @@ abstract final class AppTheme {
   /// Accent for text, icons and focus on dark backgrounds.
   static const Color accentTextDark = Color(0xFFFFD27A);
 
-  /// The font family of the wordmark, bundled in `assets/fonts` (#10).
+  /// The font family of the wordmark and of titles from 21 px, bundled in
+  /// `assets/fonts` (#10).
   static const String wordmarkFont = 'Fraunces';
+
+  /// The font family of the interface, bundled in `assets/fonts` (#375).
+  static const String interfaceFont = 'Figtree';
+
+  /// Amber, the default theme of the web interface: Paper in light mode,
+  /// Night in dark mode (`docs/design-guide.md` of the server). Used when
+  /// the account has no palette of its own.
+  static const ThemePalette amber = ThemePalette(
+    accent: 0xFFF2B441,
+    onAccent: 0xFF1A1206,
+    light: ThemeColors(
+      accentText: 0xFF9C5D00,
+      background: 0xFFF6F2E9,
+      surface: 0xFFFFFDF8,
+      text: 0xFF1B2238,
+    ),
+    dark: ThemeColors(
+      accentText: 0xFFFFD27A,
+      background: 0xFF131829,
+      surface: 0xFF1B2238,
+      text: 0xFFF2EFE8,
+    ),
+  );
 
   /// The theme in light mode.
   static ThemeData get light => lightFor(null);
@@ -115,10 +139,11 @@ abstract final class AppTheme {
   static ThemeData _theme(
     Brightness brightness,
     StatusColors status,
-    ThemePalette? palette,
+    ThemePalette? accountPalette,
   ) {
-    final accent = palette == null ? seed : Color(palette.accent);
-    final onAccent = palette == null ? onSeed : Color(palette.onAccent);
+    final palette = accountPalette ?? amber;
+    final accent = Color(palette.accent);
+    final onAccent = Color(palette.onAccent);
     // fidelity keeps the chroma of the seed instead of muting it
     // (tonalSpot). primary is used for text and icons, so it takes the
     // readable accent text of the web theme; Amber itself stays the surface
@@ -129,23 +154,15 @@ abstract final class AppTheme {
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
     );
     final light = brightness == Brightness.light;
-    final mode = palette == null
-        ? null
-        : (light ? palette.light : palette.dark);
-    var colors = scheme.copyWith(
-      primary: light ? accentTextLight : accentTextDark,
-      onPrimary: light ? const Color(0xFFFFFFFF) : onSeed,
+    final mode = light ? palette.light : palette.dark;
+    // The web theme's own colours; the seed above fills in the rest.
+    final colors = scheme.copyWith(
+      primary: Color(mode.accentText),
+      onPrimary: light ? const Color(0xFFFFFFFF) : onAccent,
+      surface: Color(mode.background),
+      surfaceContainer: Color(mode.surface),
+      onSurface: Color(mode.text),
     );
-    if (mode != null) {
-      // The web theme's own colours; the seed above fills in the rest.
-      colors = colors.copyWith(
-        primary: Color(mode.accentText),
-        onPrimary: light ? const Color(0xFFFFFFFF) : onAccent,
-        surface: Color(mode.background),
-        surfaceContainer: Color(mode.surface),
-        onSurface: Color(mode.text),
-      );
-    }
     return _build(colors, status, accent: accent, onAccent: onAccent);
   }
 
@@ -157,7 +174,8 @@ abstract final class AppTheme {
     bool outlined = false,
   }) {
     const buttonSize = Size(64, Dimens.tapTarget);
-    return ThemeData(
+    final theme = ThemeData(
+      fontFamily: interfaceFont,
       colorScheme: colors,
       extensions: [status],
       appBarTheme: const AppBarTheme(centerTitle: false),
@@ -202,6 +220,23 @@ abstract final class AppTheme {
               : BorderSide.none,
         ),
       ),
+    );
+    return theme.copyWith(textTheme: _withTitleFont(theme.textTheme));
+  }
+
+  /// Titles from 21 px use the display face, as in the web interface;
+  /// smaller text stays in the interface font.
+  static TextTheme _withTitleFont(TextTheme text) {
+    TextStyle? title(TextStyle? style) =>
+        style?.copyWith(fontFamily: wordmarkFont, fontWeight: FontWeight.w500);
+    return text.copyWith(
+      displayLarge: title(text.displayLarge),
+      displayMedium: title(text.displayMedium),
+      displaySmall: title(text.displaySmall),
+      headlineLarge: title(text.headlineLarge),
+      headlineMedium: title(text.headlineMedium),
+      headlineSmall: title(text.headlineSmall),
+      titleLarge: title(text.titleLarge),
     );
   }
 }

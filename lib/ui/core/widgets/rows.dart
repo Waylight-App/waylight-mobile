@@ -60,7 +60,26 @@ class StatusDot extends StatelessWidget {
   );
 }
 
-/// One line of a widget list: an optional leading emoji or dot, a title
+/// The line icon in front of an [InfoRow]: decorative, so screen readers
+/// skip it; the row's title says what it is about.
+class RowIcon extends StatelessWidget {
+  /// Creates the icon.
+  const RowIcon(this.icon, {super.key});
+
+  /// The outlined Material icon.
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Icon(
+      icon,
+      size: Dimens.iconRow,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    ),
+  );
+}
+
+/// One line of a widget list: an optional leading icon or dot, a title
 /// with an optional subtitle, and a trailing value.
 class InfoRow extends StatelessWidget {
   /// Creates the row.
@@ -77,7 +96,7 @@ class InfoRow extends StatelessWidget {
   /// The main text.
   final String title;
 
-  /// An emoji or a [StatusDot] in front.
+  /// A line icon ([RowIcon]) or a [StatusDot] in front.
   final Widget? leading;
 
   /// A second, smaller line.

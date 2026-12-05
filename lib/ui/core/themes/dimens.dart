@@ -25,6 +25,9 @@ abstract final class Dimens {
   /// Size of an icon next to text, e.g. in a banner.
   static const double iconSmall = 20;
 
+  /// Size of the line icon in front of a list row, as in the web interface.
+  static const double iconRow = 16;
+
   /// Size of the main icon of a widget, e.g. the weather now.
   static const double iconLarge = 40;
 

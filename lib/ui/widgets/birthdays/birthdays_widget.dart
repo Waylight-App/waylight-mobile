@@ -47,7 +47,9 @@ class BirthdaysWidget extends StatelessWidget {
         items: next.take(shown).toList(),
         rowHeight: TileRows.twoLineRowHeight,
         rowBuilder: (context, b) => InfoRow(
-          leading: Text(b.inDays == 0 ? '🎉' : '🎂', semanticsLabel: ''),
+          leading: RowIcon(
+            b.inDays == 0 ? Icons.celebration_outlined : Icons.cake_outlined,
+          ),
           title: b.name,
           subtitle: [
             shortDate(context, b.next),
