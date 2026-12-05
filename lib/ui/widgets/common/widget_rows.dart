@@ -17,13 +17,14 @@ String shortDate(BuildContext context, DateTime date) =>
     DateFormat.MMMEd(Localizations.localeOf(context).toLanguageTag())
         .format(date);
 
-/// Bytes as "1.2 TB".
+/// Bytes in binary units as "1.2 TiB", as the web interface shows them.
 String formatBytes(int bytes) {
-  const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  const step = 1024;
+  const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
   var value = bytes.toDouble();
   var unit = 0;
-  while (value >= 1000 && unit < units.length - 1) {
-    value /= 1000;
+  while (value >= step && unit < units.length - 1) {
+    value /= step;
     unit++;
   }
   return '${value.toStringAsFixed(value >= 10 || unit == 0 ? 0 : 1)} ${units[unit]}';

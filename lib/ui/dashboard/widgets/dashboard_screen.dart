@@ -240,6 +240,12 @@ class DashboardScreen extends StatelessWidget {
                               key: const ValueKey('dashboard.demo'),
                               kind: MessageKind.info,
                               message: l10n.dashboardDemo,
+                              action: IconButton(
+                                key: const ValueKey('dashboard.demo.hide'),
+                                icon: const Icon(Icons.close),
+                                tooltip: l10n.dashboardDemoHide,
+                                onPressed: viewModel.hideDemo,
+                              ),
                             ),
                           ),
                         Expanded(child: RefreshHost(child: body)),

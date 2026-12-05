@@ -48,10 +48,16 @@ service ([architecture](../architecture.md)).
   interface. In code: `ColorScheme.fromSeed` with
   `DynamicSchemeVariant.fidelity`; filled buttons are Amber with dark text,
   and text and icons use the darker accent text of the web theme.
-- **Light and dark** from the same seed; every screen works in both.
-- **Type:** Roboto (the system font on Android, San Francisco on iOS) for
-  everything; the wordmark *Waylight* in Fraunces, as on the sign-in card of
-  the web interface (bundled with [#10](https://github.com/Waylight-App/waylight-mobile/issues/10), never loaded from the network).
+- **Light and dark:** without a palette of the account, light mode uses
+  Paper (`#F6F2E9` page, `#FFFDF8` cards) and dark mode Night (`#131829`
+  page, `#1B2238` cards), the colours of Amber in the web interface; the seed
+  fills in the remaining roles. Every screen works in both.
+- **Type:** Figtree for the interface and Fraunces (weight 500) for titles
+  from 21 px and the wordmark *Waylight*, the same faces as the web
+  interface. Both are bundled variable fonts under the SIL Open Font
+  License ([#10](https://github.com/Waylight-App/waylight-mobile/issues/10), [#375](https://github.com/Waylight-App/waylight-mobile/issues/375)), never loaded from the network.
+- **Icons:** outlined Material icons, 16 dp in front of list rows; no emoji
+  in built-in text.
 - **Shapes:** stadium buttons 48 dp high, outlined text fields, filled
   cards with 16 dp corners, 16 dp page padding, 12 dp between cards.
 - **States are explicit:** errors and the offline state are banners with an

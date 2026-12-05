@@ -6,6 +6,7 @@ import 'package:waylight_mobile/domain/models/dashboard.dart';
 import 'package:waylight_mobile/domain/models/home_server.dart';
 import 'package:waylight_mobile/routing/routes.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
+import 'package:waylight_mobile/ui/core/server_texts.dart';
 import 'package:waylight_mobile/ui/core/widget_size_scope.dart';
 import 'package:waylight_mobile/ui/core/widgets/compact_lines.dart';
 import 'package:waylight_mobile/ui/core/widgets/tile_rows.dart';
@@ -37,7 +38,10 @@ class TimelineWidget extends StatelessWidget {
       final latest = entries.firstOrNull;
       if (latest == null) return Text(context.l10n.timelineEmpty);
       return CompactLines(
-        headline: latest.message,
+        headline: serverText(
+          latest.message,
+          Localizations.localeOf(context).languageCode,
+        ),
         detail: latest.subject,
         size: size,
       );
@@ -60,7 +64,10 @@ class TimelineWidget extends StatelessWidget {
                 },
                 label: e.severity,
               ),
-              title: e.message,
+              title: serverText(
+                e.message,
+                Localizations.localeOf(context).languageCode,
+              ),
               subtitle:
                   '${DateFormat.MMMd(locale).add_Hm().format(e.at.toLocal())} · ${e.subject}',
             ),

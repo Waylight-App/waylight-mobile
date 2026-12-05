@@ -710,11 +710,17 @@ abstract class AppLocalizations {
   /// **'Problem'**
   String get attentionLevelProblem;
 
-  /// Status word next to a coloured dot in the attention strip of the dashboard: something needs a look soon, such as an overdue to-do.
+  /// Status word next to a coloured dot in the attention strip of the dashboard: something needs a look soon, such as a drive with warnings.
   ///
   /// In en, this message translates to:
   /// **'Warning'**
   String get attentionLevelWarning;
+
+  /// Status word next to a grey dot in the attention strip of the dashboard: a reminder of an everyday thing, such as open to-dos or tomorrow's waste collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get attentionLevelNote;
 
   /// Last line of the attention strip when more entries exist than it shows.
   ///
@@ -881,7 +887,7 @@ abstract class AppLocalizations {
   /// Days until a collection.
   ///
   /// In en, this message translates to:
-  /// **'in {days} days'**
+  /// **'{days, plural, =1{in 1 day} other{in {days} days}}'**
   String wasteInDays(int days);
 
   /// Age of a widget's data.
@@ -1175,8 +1181,14 @@ abstract class AppLocalizations {
   /// Banner on the dashboard of the demo.
   ///
   /// In en, this message translates to:
-  /// **'This is the public demo. Its data is reset every hour.'**
+  /// **'This is a demo: try everything. Changes are reset regularly.'**
   String get dashboardDemo;
+
+  /// Tooltip of the button that hides the demo notice until the app starts again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide notice'**
+  String get dashboardDemoHide;
 
   /// Error: the server refused a change because of a newer version (409).
   ///
@@ -1625,7 +1637,7 @@ abstract class AppLocalizations {
   /// Forecast when a disk is full.
   ///
   /// In en, this message translates to:
-  /// **'full in {days} days'**
+  /// **'full in {days, plural, =1{1 day} other{{days} days}}'**
   String systemFullIn(int days);
 
   /// Date of the last successful run.
@@ -2279,7 +2291,7 @@ abstract class AppLocalizations {
   /// Current and best streak.
   ///
   /// In en, this message translates to:
-  /// **'{current} days in a row · best {best}'**
+  /// **'{current, plural, =1{1 day in a row} other{{current} days in a row}} · best {best}'**
   String habitsStreak(int current, int best);
 
   /// Default title of the feed widget.
@@ -2495,7 +2507,7 @@ abstract class AppLocalizations {
   /// Focus time today.
   ///
   /// In en, this message translates to:
-  /// **'Today: {minutes} min in {sessions} sessions'**
+  /// **'Today: {minutes} min in {sessions, plural, =1{1 session} other{{sessions} sessions}}'**
   String focusToday(int minutes, int sessions);
 
   /// Opens a service in the browser.
@@ -2561,7 +2573,7 @@ abstract class AppLocalizations {
   /// Pauses DNS blocking.
   ///
   /// In en, this message translates to:
-  /// **'Pause for {minutes} minutes'**
+  /// **'Pause for {minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
   String dnsFilterPause(int minutes);
 
   /// Spoken label of a warning.
@@ -4580,6 +4592,12 @@ abstract class AppLocalizations {
   /// **'Get reminders and messages from your Waylight on this phone.'**
   String get firstStartNotificationsText;
 
+  /// Short explanation under the notification switch of the first-start questions; the full one is in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted through the Waylight relay, without Google. The details are under Settings → Notifications & reminders.'**
+  String get firstStartPushHint;
+
   /// Explains the app lock question of the first start (#287).
   ///
   /// In en, this message translates to:
@@ -4597,6 +4615,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Does your Waylight have a second address, for example one in the home network and one for on the go? Add it here and the app uses whichever answers.'**
   String get firstStartAddressesText;
+
+  /// Label of the field for a second server address in the first-start questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Second address'**
+  String get firstStartAddressField;
 
   /// Explains the look question of the first start (#287).
   ///

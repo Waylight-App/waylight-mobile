@@ -42,8 +42,16 @@ class FirstStartScreen extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              LinearProgressIndicator(
-                value: (viewModel.index + 1) / viewModel.steps.length,
+              // TalkBack reads the step, not a bare percentage.
+              Semantics(
+                label: l10n.firstStartProgress(
+                  viewModel.index + 1,
+                  viewModel.steps.length,
+                ),
+                excludeSemantics: true,
+                child: LinearProgressIndicator(
+                  value: (viewModel.index + 1) / viewModel.steps.length,
+                ),
               ),
               Expanded(
                 child: _Page(
@@ -187,7 +195,7 @@ class _Notifications extends StatelessWidget {
             key: const ValueKey('firstStart.push'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.settingsPushSwitch),
-            subtitle: Text(l10n.settingsPushHint),
+            subtitle: Text(l10n.firstStartPushHint),
             value: viewModel.pushOn,
             onChanged: viewModel.setPush.running
                 ? null
@@ -297,7 +305,7 @@ class _AddressesState extends State<_Addresses> {
             controller: _controller,
             keyboardType: TextInputType.url,
             decoration: InputDecoration(
-              labelText: l10n.addressAdd,
+              labelText: l10n.firstStartAddressField,
               hintText: 'https://waylight.example.org',
               errorText: _error,
             ),

@@ -442,7 +442,7 @@ class DropWidget extends StatelessWidget {
                 Expanded(
                   child: d.isFile
                       ? InfoRow(
-                          leading: const Text('📄', semanticsLabel: ''),
+                          leading: const RowIcon(Icons.description_outlined),
                           title: d.fileName,
                           trailing: formatBytes(d.size),
                         )

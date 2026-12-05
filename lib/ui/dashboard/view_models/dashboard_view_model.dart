@@ -254,9 +254,17 @@ class DashboardViewModel extends ChangeNotifier {
   }
 
   bool _demo = false;
+  bool _demoHidden = false;
 
-  /// Whether the server is the public demo, whose data is reset.
-  bool get demo => _demo;
+  /// Whether to show the demo notice: the server runs in demo mode, whose
+  /// data is reset, and the notice was not hidden since the app started.
+  bool get demo => _demo && !_demoHidden;
+
+  /// Hides the demo notice until the app starts again.
+  void hideDemo() {
+    _demoHidden = true;
+    notifyListeners();
+  }
 
   Future<void> _loadDemo() async {
     if (await _serverRepository.status() case Ok(:final value)
