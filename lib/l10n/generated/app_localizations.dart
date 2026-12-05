@@ -5095,6 +5095,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get editTabUndo;
+
+  /// Title of the Tonight card without a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get tonightTitle;
+
+  /// Title of the Tonight card with its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight in {place}'**
+  String tonightTitleIn(String place);
+
+  /// Temperature on the Tonight card.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}°'**
+  String tonightDegrees(int value);
+
+  /// Felt temperature on the Tonight card.
+  ///
+  /// In en, this message translates to:
+  /// **'feels {value}°'**
+  String tonightFeels(int value);
+
+  /// Outlook line: the evening's first and last temperature without rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening {from}° to {to}°, dry'**
+  String tonightEveningDry(int from, int to);
+
+  /// Outlook line: the evening's temperatures and when rain starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening {from}° to {to}°, rain from {time}'**
+  String tonightEveningRain(int from, int to, String time);
+
+  /// Outlook line: the lowest temperature of tomorrow morning.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow morning {value}°'**
+  String tonightMorning(int value);
+
+  /// Outlook line: tomorrow morning at or below freezing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow morning {value}°, frost'**
+  String tonightMorningFrost(int value);
+
+  /// Outlook line: today's sunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset {time}'**
+  String tonightSunset(String time);
 }
 
 class _AppLocalizationsDelegate

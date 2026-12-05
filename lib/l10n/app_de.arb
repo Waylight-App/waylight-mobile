@@ -832,5 +832,14 @@
   "dashboardSectionCollapse": "zuklappen",
   "editTabShorten": "Tab kürzer machen",
   "editTabShortened": "{count, plural, =1{1 Widget hat seine Standardgröße bekommen.} other{{count} Widgets haben ihre Standardgröße bekommen.}}",
-  "editTabUndo": "Rückgängig"
+  "editTabUndo": "Rückgängig",
+  "tonightTitle": "Heute Abend",
+  "tonightTitleIn": "Heute Abend in {place}",
+  "tonightDegrees": "{value}°",
+  "tonightFeels": "gefühlt {value}°",
+  "tonightEveningDry": "Abends {from}° bis {to}°, trocken",
+  "tonightEveningRain": "Abends {from}° bis {to}°, Regen ab {time}",
+  "tonightMorning": "Morgen früh {value}°",
+  "tonightMorningFrost": "Morgen früh {value}°, Frost",
+  "tonightSunset": "Sonnenuntergang {time}"
 }

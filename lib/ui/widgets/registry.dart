@@ -40,6 +40,7 @@ import 'package:waylight_mobile/ui/widgets/study/study_widget.dart';
 import 'package:waylight_mobile/ui/widgets/system/system_widget.dart';
 import 'package:waylight_mobile/ui/widgets/timeline/timeline_widget.dart';
 import 'package:waylight_mobile/ui/widgets/todos/todos_widget.dart';
+import 'package:waylight_mobile/ui/widgets/tonight/tonight_widget.dart';
 import 'package:waylight_mobile/ui/widgets/transit/transit_widget.dart';
 import 'package:waylight_mobile/ui/widgets/waste/waste_widget.dart';
 import 'package:waylight_mobile/ui/widgets/weather/weather_widget.dart';
@@ -103,6 +104,7 @@ const nativeWidgets = WidgetRegistry(
     'timeline': WidgetCategory.information,
     'transit': WidgetCategory.information,
     'waste': WidgetCategory.information,
+    'tonight': WidgetCategory.information,
     'weather': WidgetCategory.information,
     'apiwidget': WidgetCategory.server,
     'arr': WidgetCategory.server,
@@ -131,6 +133,7 @@ const nativeWidgets = WidgetRegistry(
     'presence': PresenceWidget.preview,
     'todos': TodosWidget.preview,
     'transit': TransitWidget.preview,
+    'tonight': TonightWidget.preview,
     'weather': WeatherWidget.preview,
   },
   {
@@ -196,6 +199,7 @@ const nativeWidgets = WidgetRegistry(
     'todos': TodosWidget.forPlacement,
     'transit': TransitWidget.forPlacement,
     'waste': WasteWidget.forPlacement,
+    'tonight': TonightWidget.forPlacement,
     'weather': WeatherWidget.forPlacement,
     'wireguard': WireguardWidget.forPlacement,
   },

@@ -408,8 +408,8 @@ IconData iconOf(WeatherCondition condition, {bool day = true}) =>
       WeatherCondition.unknown => Icons.help_outline,
     };
 
-/// The words for [condition], as in the web interface.
-@visibleForTesting
+/// The words for [condition], as in the web interface; the Tonight card
+/// uses them too.
 String labelOf(AppLocalizations l10n, WeatherCondition condition) =>
     switch (condition) {
       WeatherCondition.clearSky => l10n.weatherClearSky,

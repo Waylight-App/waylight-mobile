@@ -2934,4 +2934,47 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get editTabUndo => 'Rückgängig';
+
+  @override
+  String get tonightTitle => 'Heute Abend';
+
+  @override
+  String tonightTitleIn(String place) {
+    return 'Heute Abend in $place';
+  }
+
+  @override
+  String tonightDegrees(int value) {
+    return '$value°';
+  }
+
+  @override
+  String tonightFeels(int value) {
+    return 'gefühlt $value°';
+  }
+
+  @override
+  String tonightEveningDry(int from, int to) {
+    return 'Abends $from° bis $to°, trocken';
+  }
+
+  @override
+  String tonightEveningRain(int from, int to, String time) {
+    return 'Abends $from° bis $to°, Regen ab $time';
+  }
+
+  @override
+  String tonightMorning(int value) {
+    return 'Morgen früh $value°';
+  }
+
+  @override
+  String tonightMorningFrost(int value) {
+    return 'Morgen früh $value°, Frost';
+  }
+
+  @override
+  String tonightSunset(String time) {
+    return 'Sonnenuntergang $time';
+  }
 }
