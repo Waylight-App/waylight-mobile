@@ -159,6 +159,8 @@
   "settingsPrivacy": "Datenschutz",
   "settingsLicences": "Open-Source-Lizenzen",
   "pairTitle": "App wird verbunden",
+  "pairConfirm": "Diese App mit {server} verbinden? Mach nur weiter, wenn das dein eigener Waylight-Server ist.",
+  "pairConfirmButton": "Verbinden",
   "pairInvalidLink": "Dieser Link enthält keinen vollständigen Kopplungscode. Lass dir in Waylight unter Einstellungen → Mobile App einen neuen QR-Code anzeigen.",
   "pairCodeInvalid": "Dieser Kopplungscode ist nicht mehr gültig. Lass dir in Waylight unter Einstellungen → Mobile App einen neuen QR-Code anzeigen.",
   "pairEnterManually": "Adresse stattdessen eingeben",

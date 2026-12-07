@@ -52,6 +52,12 @@ report a vulnerability, see [SECURITY.md](../SECURITY.md).
    (`ALLOWED_CIDRS`), lockouts, two-factor authentication and security log
    apply to the app exactly as to the browser. The app never weakens them.
 
+## Backups
+
+The app turns off Android backups and the copy to a new device
+(`allowBackup`, data extraction rules), because cached server data is not
+encrypted. After moving to another phone, pair the app again.
+
 ## App lock
 
 The optional app lock (*Settings → App lock*, #46) asks for the phone's
@@ -98,6 +104,9 @@ session of a browser (phase 1). For both:
   *Sign out* asks the server to end the session and forgets it on the device
   even when the server cannot be reached; it can then be ended in the
   session list of the web interface. *Use another server* signs out first.
+- **Pairing links.** Any app or web page can open a `waylight://pair`
+  link, so the app shows the server address and connects only after a tap
+  on *Connect*.
 - **Second factor and single sign-on.** Accounts with an authenticator app
   enter its code or a recovery code. Passkeys, Microsoft and single sign-on
   work through *Sign in in the browser*: the server hands the sign-in back

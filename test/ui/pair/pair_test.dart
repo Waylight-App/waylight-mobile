@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/server_address.dart';
@@ -28,7 +29,8 @@ void main() {
       serverRepository: servers,
       sessionRepository: sessions,
     );
-    // The view model starts pairing itself; wait until that run is done.
+    // A complete link waits for the confirmation; the others run at once.
+    if (viewModel.target != null) await viewModel.pair.execute();
     while (viewModel.pair.result == null) {
       await Future<void>.delayed(Duration.zero);
     }
@@ -97,7 +99,9 @@ void main() {
     expect(at('/pair?code=x', connected: true, signedIn: true), Routes.home);
   });
 
-  testWidgets('shows the error and offers manual entry', (tester) async {
+  testWidgets('asks first, then shows the error and offers manual entry', (
+    tester,
+  ) async {
     sessions.pairResult = const Result.error(
       ApiException(ApiFailure.unauthorized),
     );
@@ -108,6 +112,16 @@ void main() {
       sessionRepository: sessions,
     );
     await tester.pumpScreen(PairScreen(viewModel: viewModel));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(l10nEn.pairConfirm('https://home.example.org')),
+      findsOneWidget,
+    );
+    expect(servers.connectCalls, isEmpty);
+    expect(sessions.pairCalls, isEmpty);
+
+    await tester.tap(find.byKey(const ValueKey('pair.confirm')));
     await tester.pumpAndSettle();
 
     expect(find.text(l10nEn.pairCodeInvalid), findsOneWidget);

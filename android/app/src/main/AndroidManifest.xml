@@ -25,7 +25,11 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- Cached server data stays on this phone: no cloud backup, no copy to a
+         new device. -->
     <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="Waylight"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
