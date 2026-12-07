@@ -38,6 +38,8 @@ class PairScreen extends StatelessWidget {
           ListenableBuilder(
             listenable: viewModel.pair,
             builder: (context, _) => switch (viewModel.pair.result) {
+              null when !viewModel.pair.running && viewModel.target != null =>
+                _Confirmation(viewModel: viewModel),
               Error(:final error) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -46,18 +48,7 @@ class PairScreen extends StatelessWidget {
                     message: pairError(l10n, error),
                   ),
                   const SizedBox(height: Dimens.gap),
-                  CommandButton(
-                    key: const ValueKey('pair.manual'),
-                    command: viewModel.disconnect,
-                    // The pairing route opens without a server, so the
-                    // connect screen has to be opened explicitly.
-                    onPressed: () async {
-                      await viewModel.disconnect.execute();
-                      if (context.mounted) context.go(Routes.connect);
-                    },
-                    label: l10n.pairEnterManually,
-                    variant: CommandButtonVariant.outlined,
-                  ),
+                  _ManualEntryButton(viewModel: viewModel),
                 ],
               ),
               _ => const Center(child: CircularProgressIndicator()),
@@ -65,6 +56,54 @@ class PairScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Confirmation extends StatelessWidget {
+  const _Confirmation({required this.viewModel});
+
+  final PairViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.pairConfirm('${viewModel.target}')),
+        const SizedBox(height: Dimens.gap),
+        CommandButton(
+          key: const ValueKey('pair.confirm'),
+          command: viewModel.pair,
+          onPressed: viewModel.pair.execute,
+          label: l10n.pairConfirmButton,
+        ),
+        const SizedBox(height: Dimens.gap),
+        _ManualEntryButton(viewModel: viewModel),
+      ],
+    );
+  }
+}
+
+class _ManualEntryButton extends StatelessWidget {
+  const _ManualEntryButton({required this.viewModel});
+
+  final PairViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return CommandButton(
+      key: const ValueKey('pair.manual'),
+      command: viewModel.disconnect,
+      // The pairing route opens without a server, so the connect screen has
+      // to be opened explicitly.
+      onPressed: () async {
+        await viewModel.disconnect.execute();
+        if (context.mounted) context.go(Routes.connect);
+      },
+      label: context.l10n.pairEnterManually,
+      variant: CommandButtonVariant.outlined,
     );
   }
 }

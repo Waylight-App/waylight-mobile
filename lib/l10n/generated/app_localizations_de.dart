@@ -557,6 +557,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pairTitle => 'App wird verbunden';
 
   @override
+  String pairConfirm(String server) {
+    return 'Diese App mit $server verbinden? Mach nur weiter, wenn das dein eigener Waylight-Server ist.';
+  }
+
+  @override
+  String get pairConfirmButton => 'Verbinden';
+
+  @override
   String get pairInvalidLink =>
       'Dieser Link enthält keinen vollständigen Kopplungscode. Lass dir in Waylight unter Einstellungen → Mobile App einen neuen QR-Code anzeigen.';
 

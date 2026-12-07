@@ -7,6 +7,9 @@ Thanks for your interest in the Waylight app! Please follow our
 are a good place to start. Problems that also happen in the browser belong
 to the [server repository](https://github.com/Waylight-App/waylight).
 
+Do not report security vulnerabilities in a public issue or pull request.
+[SECURITY.md](SECURITY.md) describes how to report them privately.
+
 ## Development setup (about 10 minutes)
 
 Requirements: Flutter in the version of [`.fvmrc`](.fvmrc) (we recommend

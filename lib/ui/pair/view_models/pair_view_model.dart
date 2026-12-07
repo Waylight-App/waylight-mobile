@@ -15,15 +15,19 @@ final class InvalidPairingLink implements Exception {
 /// Pairs the app from the QR code of the web settings (#43): connects the
 /// server of the link and redeems its code for an app session. The router
 /// shows the dashboard once that worked.
+///
+/// Any app or web page can open a pairing link, so a complete one waits for
+/// the person to confirm its [target].
 class PairViewModel extends ChangeNotifier {
-  /// Creates the view model and starts pairing.
+  /// Creates the view model; an incomplete link fails right away.
   PairViewModel({
     required this._server,
     required this._code,
     required this._serverRepository,
     required this._sessionRepository,
   }) {
-    pair = Command0(_pair)..execute().ignore();
+    pair = Command0(_pair);
+    if (target == null) pair.execute().ignore();
     disconnect = Command0(_serverRepository.disconnect);
   }
 
@@ -31,6 +35,12 @@ class PairViewModel extends ChangeNotifier {
   final String _code;
   final ServerRepository _serverRepository;
   final SessionRepository _sessionRepository;
+
+  /// The server a complete link asks to connect to.
+  ServerAddress? get target => switch (ServerAddress.parse(_server)) {
+    Ok(:final value) when _code.trim().isNotEmpty => value,
+    _ => null,
+  };
 
   /// Connects and signs in; run again to retry.
   late final Command0<void> pair;

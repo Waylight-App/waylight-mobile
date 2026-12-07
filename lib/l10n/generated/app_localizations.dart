@@ -1052,6 +1052,18 @@ abstract class AppLocalizations {
   /// **'Connecting the app'**
   String get pairTitle;
 
+  /// Question before pairing from a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect this app to {server}? Continue only if this is your own Waylight server.'**
+  String pairConfirm(String server);
+
+  /// Button that starts the pairing.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get pairConfirmButton;
+
   /// Pairing link without server or code.
   ///
   /// In en, this message translates to:

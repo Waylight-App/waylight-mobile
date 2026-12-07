@@ -15,7 +15,7 @@ Only the latest release receives security fixes.
 
 ## What the app keeps on the device
 
-- The address of your Waylight server and, once sign-in exists, the session
+- The address of your Waylight server and the session
   of the app. Both are stored in the iOS Keychain or the Android Keystore,
   never in plain files or logs.
 - Signing out deletes the session; *Use another server* deletes everything
