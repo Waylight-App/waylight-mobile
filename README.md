@@ -49,7 +49,8 @@ Download `waylight-vX.Y.Z.apk` from the latest
 [release](https://github.com/Waylight-App/waylight-mobile/releases). It contains
 no Google services. [Obtainium](https://github.com/ImranR98/Obtainium) installs
 it and keeps it up to date: add `https://github.com/Waylight-App/waylight-mobile`
-as an app.
+as an app. A release also carries the watch app, so set Obtainium's APK filter to
+`^waylight-v` to get the phone app without being asked each time.
 
 For a Wear OS watch, the same release has `waylight-wear-vX.Y.Z.apk`; see
 [Waylight on Wear OS](docs/wear-os.md) for installing and pairing it.
