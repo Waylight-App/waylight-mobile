@@ -89,6 +89,7 @@ class _ShoppingListState extends State<_ShoppingList> {
   Widget build(BuildContext context) => UndoSnackListener(
     listenable: widget.viewModel,
     takeOffer: widget.viewModel.takeUndoOffer,
+    flush: widget.viewModel.flushQuickActions,
     child: ErrorSnackListener(
       listenable: widget.viewModel,
       takeError: widget.viewModel.takeLastError,

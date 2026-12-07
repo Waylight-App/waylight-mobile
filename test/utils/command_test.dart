@@ -7,6 +7,23 @@ import 'package:waylight_mobile/utils/result.dart';
 
 void main() {
   group('Command0', () {
+    test('neither notifies nor runs once disposed', () async {
+      final gate = Completer<Result<int>>();
+      var runs = 0;
+      final command = Command0(() {
+        runs++;
+        return gate.future;
+      });
+
+      final run = command.execute();
+      command.dispose();
+      gate.complete(const Result.ok(1));
+      await run;
+      await command.execute();
+
+      expect(runs, 1);
+    });
+
     test('reports running, then the successful result', () async {
       final gate = Completer<Result<int>>();
       final command = Command0(() => gate.future);

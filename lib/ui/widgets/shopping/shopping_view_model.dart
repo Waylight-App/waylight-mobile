@@ -120,18 +120,21 @@ class ShoppingViewModel extends ChangeNotifier {
   /// it can be undone; ticking it again meanwhile undoes it.
   Future<void> toggle(ShoppingItem item) async {
     if (_deferred.undo(item.id)) return;
-    if (item.done) return _send(item);
+    // Another list may be shown by the time the tick is sent.
+    final list = _list;
+    if (list == null) return;
+    if (item.done) return _send(list, item);
     _deferred.defer(
       item.id,
       action: QuickAction.tickedOff,
       name: item.summary,
-      commit: () => _send(item),
+      commit: () => _send(list, item),
     );
   }
 
-  Future<void> _send(ShoppingItem item) async {
-    final (server, list) = (_serverRepository.current, _list);
-    if (server == null || list == null) return;
+  Future<void> _send(ShoppingList list, ShoppingItem item) async {
+    final server = _serverRepository.current;
+    if (server == null) return;
     _replace(item.withDone(!item.done));
     final result = await _shoppingRepository.setDone(
       server,

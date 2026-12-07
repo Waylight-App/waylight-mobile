@@ -50,6 +50,18 @@ void main() {
   }
 
   group('view model', () {
+    test('a 409 after the view is gone reloads nothing', () async {
+      final viewModel = await loaded();
+      repo.failWith = const ApiException(ApiFailure.conflict);
+
+      viewModel
+        ..delete(viewModel.todos.first)
+        ..dispose();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(repo.calls, hasLength(1));
+    });
+
     test('adds and replaces the placeholder with the stored to-do', () async {
       final viewModel = await loaded();
 

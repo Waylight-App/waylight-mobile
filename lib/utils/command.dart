@@ -10,6 +10,7 @@ import 'package:waylight_mobile/utils/result.dart';
 /// https://docs.flutter.dev/app-architecture/design-patterns/command.
 sealed class Command<T> extends ChangeNotifier {
   bool _running = false;
+  bool _disposed = false;
   Result<T>? _result;
 
   /// Whether the action is in progress.
@@ -30,8 +31,21 @@ sealed class Command<T> extends ChangeNotifier {
     notifyListeners();
   }
 
+  // An answer can arrive after the view is gone, e.g. to an action sent
+  // while it closed; it must neither reload nor notify then.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
   Future<void> _execute(Future<Result<T>> Function() action) async {
-    if (_running) return;
+    if (_running || _disposed) return;
     _running = true;
     _result = null;
     notifyListeners();
@@ -51,7 +65,7 @@ final class Command0<T> extends Command<T> {
 
   final Future<Result<T>> Function() _action;
 
-  /// Runs the action unless it is already running.
+  /// Runs the action unless it is already running or the command disposed.
   Future<void> execute() => _execute(_action);
 }
 
@@ -62,6 +76,7 @@ final class Command1<T, A> extends Command<T> {
 
   final Future<Result<T>> Function(A) _action;
 
-  /// Runs the action with [argument] unless it is already running.
+  /// Runs the action with [argument] unless it is already running or the
+  /// command disposed.
   Future<void> execute(A argument) => _execute(() => _action(argument));
 }
