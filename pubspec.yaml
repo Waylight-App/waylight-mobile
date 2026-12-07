@@ -31,7 +31,7 @@ dependencies:
   # Parses the Markdown of announcements and notes (ADR 0013); Dart team.
   markdown: ^7.3.1
   # Material widgets, decoupled from the framework since Flutter 3.50.
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   # The app's version and build number for the settings; the platform
   # knows them, Dart does not.
   package_info_plus: ^10.2.2
