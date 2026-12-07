@@ -2,6 +2,11 @@ name: Bug report
 description: Something in the app does not work as intended
 type: Bug
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not report security vulnerabilities here. Use
+        [private vulnerability reporting](https://github.com/Waylight-App/waylight-mobile/security/advisories/new) instead.
   - type: textarea
     id: what
     attributes:
