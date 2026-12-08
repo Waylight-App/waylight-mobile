@@ -8,7 +8,6 @@ import 'package:waylight_mobile/data/repositories/scanner/scanner_repository.dar
 import 'package:waylight_mobile/data/repositories/server/server_repository.dart';
 import 'package:waylight_mobile/data/repositories/session/session_repository.dart';
 import 'package:waylight_mobile/data/repositories/widget_data/queries/home_server.dart';
-import 'package:waylight_mobile/domain/models/note.dart';
 import 'package:waylight_mobile/routing/routes.dart';
 import 'package:waylight_mobile/ui/attention/view_models/attention_view_model.dart';
 import 'package:waylight_mobile/ui/attention/widgets/attention_screen.dart';
@@ -274,7 +273,7 @@ GoRouter createRouter(
         builder: (context, viewModel) => NoteEditorScreen(
           viewModel: viewModel,
           onRemove: switch (state.extra) {
-            final ValueChanged<Note> remove => remove,
+            final NoteRemoval remove => remove,
             _ => null,
           },
         ),

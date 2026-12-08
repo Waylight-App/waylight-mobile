@@ -11,6 +11,9 @@ import 'package:waylight_mobile/ui/widgets/common/summary_button.dart';
 import 'package:waylight_mobile/ui/widgets/notes/note_editor_view_model.dart';
 import 'package:waylight_mobile/utils/result.dart';
 
+/// Takes over the removal of a note, as the note list does to offer an undo.
+typedef NoteRemoval = ValueChanged<Note>;
+
 /// Writes a new note or changes one (#101). Saving checks the version, so
 /// a change made in the web interface meanwhile is never overwritten.
 class NoteEditorScreen extends StatefulWidget {
@@ -20,9 +23,9 @@ class NoteEditorScreen extends StatefulWidget {
   /// The state and actions of this screen.
   final NoteEditorViewModel viewModel;
 
-  /// Removes the note with time to undo, as the note list does; without it
-  /// the editor deletes the note itself.
-  final ValueChanged<Note>? onRemove;
+  /// Removes the note with time to undo; without it the editor deletes the
+  /// note itself.
+  final NoteRemoval? onRemove;
 
   @override
   State<NoteEditorScreen> createState() => _NoteEditorScreenState();

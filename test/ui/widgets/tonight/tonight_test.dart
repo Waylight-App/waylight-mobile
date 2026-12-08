@@ -65,4 +65,19 @@ void main() {
     expect(ticks, 1);
     clock.dispose();
   });
+
+  testWidgets('the clock catches up when the app returns', (tester) async {
+    var ticks = 0;
+    final clock = TonightClock()..addListener(() => ticks++);
+
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+
+    expect(ticks, 1);
+    clock.dispose();
+  });
 }
