@@ -31,16 +31,20 @@ void main() {
       );
   });
 
-  /// Opens the editor for [id] from a start page, so saving can pop.
-  Future<void> open(WidgetTester tester, String id) async {
+  /// Opens the editor for [id] from a start page, so saving can pop;
+  /// [fromList] hands over the removal as the note list does.
+  Future<void> open(
+    WidgetTester tester,
+    String id, {
+    bool fromList = false,
+  }) async {
     final router = GoRouter(
       routes: [
         GoRoute(
           path: '/',
           builder: (context, state) => Scaffold(
             body: TextButton(
-              onPressed: () async =>
-                  removed = await context.push<Note>('/note'),
+              onPressed: () => context.push('/note').ignore(),
               child: const Text('open'),
             ),
           ),
@@ -48,6 +52,7 @@ void main() {
         GoRoute(
           path: '/note',
           builder: (context, state) => NoteEditorScreen(
+            onRemove: fromList ? (note) => removed = note : null,
             viewModel: NoteEditorViewModel(
               noteId: id,
               serverRepository: FakeServerRepository(current: testServer()),
@@ -113,12 +118,27 @@ void main() {
     expect(notes.byId['n1']!.version, 4);
   });
 
-  testWidgets('hands the note back to be removed', (tester) async {
-    await open(tester, 'n1');
+  testWidgets('hands the note to the list to be removed', (tester) async {
+    await open(tester, 'n1', fromList: true);
     await tester.tap(find.byTooltip(l10nEn.noteDelete));
     await tester.pumpAndSettle();
     expect(removed?.id, 'n1');
     expect(notes.changes, isEmpty); // the list sends it after the undo time
+    expect(find.text('open'), findsOneWidget);
+  });
+
+  testWidgets('deletes the note itself without a list', (tester) async {
+    await open(tester, 'n1');
+
+    notes.fail = const ApiException(ApiFailure.unreachable);
+    await tester.tap(find.byTooltip(l10nEn.noteDelete));
+    await tester.pumpAndSettle();
+    expect(find.text(l10nEn.noteEdit), findsOneWidget);
+
+    notes.fail = null;
+    await tester.tap(find.byTooltip(l10nEn.noteDelete));
+    await tester.pumpAndSettle();
+    expect(notes.byId, isEmpty);
     expect(find.text('open'), findsOneWidget);
   });
 }

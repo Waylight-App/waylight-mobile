@@ -41,4 +41,21 @@ void main() {
 
     expect(repo.isCollapsed(testServer(), 't', 'server'), isFalse);
   });
+
+  test('forgets everything on sign-out, after earlier writes', () async {
+    final repo = SectionStateRepository(store: store);
+
+    final written = repo.setCollapsed(
+      testServer(),
+      't',
+      'server',
+      collapsed: true,
+    );
+    await Future.wait([written, repo.clear()]);
+
+    expect(repo.isCollapsed(testServer(), 't', 'server'), isFalse);
+    final restarted = SectionStateRepository(store: store);
+    await restarted.restore();
+    expect(restarted.isCollapsed(testServer(), 't', 'server'), isFalse);
+  });
 }

@@ -522,12 +522,11 @@ class TabPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final favourites = _favouritesShown;
     final rest = _rest;
-    if (tab.widgets.isEmpty && favourites.isEmpty) {
-      return _Hint(context.l10n.dashboardEmptyTab);
-    }
-    if (rest.isEmpty && favourites.isEmpty) {
-      return _Hint(context.l10n.dashboardNothingToShow);
-    }
+    final hint = rest.isNotEmpty || favourites.isNotEmpty
+        ? null
+        : tab.widgets.isEmpty
+        ? context.l10n.dashboardEmptyTab
+        : context.l10n.dashboardNothingToShow;
     final blocks = <Widget>[
       if (attention.isNotEmpty && !readOnly)
         AttentionStrip(
@@ -547,6 +546,11 @@ class TabPage extends StatelessWidget {
         ..._blocksOf(context, favourites),
       ],
     ];
+    // The attention strip and the appointments show without widgets, too.
+    if (hint != null) {
+      if (blocks.isEmpty) return _Hint(hint);
+      blocks.add(MessageBanner(kind: MessageKind.info, message: hint));
+    }
     final toggle = onToggleSection;
     final sections = toggle == null || simple ? null : _sections(rest);
     // A tab with a single section shows no header, as before (#334).

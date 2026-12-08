@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/note.dart';
+import 'package:waylight_mobile/routing/routes.dart';
 import 'package:waylight_mobile/ui/core/error_messages.dart';
 import 'package:waylight_mobile/ui/core/localization.dart';
 import 'package:waylight_mobile/ui/core/themes/dimens.dart';
@@ -14,10 +15,14 @@ import 'package:waylight_mobile/utils/result.dart';
 /// a change made in the web interface meanwhile is never overwritten.
 class NoteEditorScreen extends StatefulWidget {
   /// Creates the screen for [viewModel].
-  const NoteEditorScreen({required this.viewModel, super.key});
+  const NoteEditorScreen({required this.viewModel, this.onRemove, super.key});
 
   /// The state and actions of this screen.
   final NoteEditorViewModel viewModel;
+
+  /// Removes the note with time to undo, as the note list does; without it
+  /// the editor deletes the note itself.
+  final ValueChanged<Note>? onRemove;
 
   @override
   State<NoteEditorScreen> createState() => _NoteEditorScreenState();
@@ -79,18 +84,43 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         );
       default:
         messenger.showSnackBar(SnackBar(content: Text(l10n.noteSaved)));
-        context.pop();
+        _leave();
     }
   }
 
-  // The note list removes it after a few seconds, which leave time to undo.
-  void _delete() => context.pop(_vm.note);
+  Future<void> _delete() async {
+    final note = _vm.note;
+    if (note == null) return;
+    if (widget.onRemove case final remove?) {
+      remove(note);
+      _leave();
+      return;
+    }
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    await _vm.delete.execute();
+    if (!mounted) return;
+    switch (_vm.delete.result) {
+      case Error(:final error):
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.errorMessage(error))),
+        );
+      default:
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.quickRemoved(note.title))),
+        );
+        _leave();
+    }
+  }
+
+  // A link from outside opens the editor with nothing below it.
+  void _leave() => context.canPop() ? context.pop() : context.go(Routes.home);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListenableBuilder(
-      listenable: Listenable.merge([_vm, _vm.load, _vm.save]),
+      listenable: Listenable.merge([_vm, _vm.load, _vm.save, _vm.delete]),
       builder: (context, _) => Scaffold(
         appBar: AppBar(
           title: Text(_vm.isNew ? l10n.noteNew : l10n.noteEdit),
@@ -105,7 +135,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
               IconButton(
                 tooltip: l10n.noteDelete,
                 icon: const Icon(Icons.delete_outline),
-                onPressed: _delete,
+                onPressed: _vm.delete.running ? null : _delete,
               ),
             IconButton(
               tooltip: l10n.calendarSave,

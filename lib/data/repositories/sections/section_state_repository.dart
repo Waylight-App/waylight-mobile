@@ -23,6 +23,8 @@ class SectionStateRepository extends ChangeNotifier {
   /// Collapsed sections as `server|tab|section`.
   final Set<String> _collapsed = {};
 
+  Future<void> _writes = Future.value();
+
   static String _key(ServerAddress server, String tabId, String section) =>
       '$server|$tabId|$section';
 
@@ -61,6 +63,24 @@ class SectionStateRepository extends ChangeNotifier {
     final changed = collapsed ? _collapsed.add(key) : _collapsed.remove(key);
     if (!changed) return const Result.ok(null);
     notifyListeners();
+    return _persist();
+  }
+
+  /// Opens every section and forgets the stored state, on sign-out.
+  Future<Result<void>> clear() async {
+    _collapsed.clear();
+    notifyListeners();
+    return _persist();
+  }
+
+  // One write after the other, so an older state never lands last.
+  Future<Result<void>> _persist() {
+    final result = _writes.then((_) => _write());
+    _writes = result;
+    return result;
+  }
+
+  Future<Result<void>> _write() async {
     try {
       await _store.write(storageKey, jsonEncode(_collapsed.toList()));
       return const Result.ok(null);

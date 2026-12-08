@@ -66,13 +66,14 @@ class NotesWidget extends StatelessWidget {
                       rowHeight: TileRows.twoLineRowHeight,
                       rowBuilder: (context, note) => InkWell(
                         onTap: () async {
-                          final removed = await context.push<Note>(
+                          await context.push(
                             Uri(
                               path: Routes.note,
                               queryParameters: {'id': note.id},
                             ).toString(),
+                            // Removing there keeps the undo of this list.
+                            extra: viewModel.remove,
                           );
-                          if (removed != null) viewModel.remove(removed);
                           await viewModel.load.execute();
                         },
                         child: _NoteRow(note: note),

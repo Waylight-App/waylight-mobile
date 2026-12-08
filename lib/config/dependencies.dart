@@ -314,6 +314,7 @@ Repositories createRepositories() {
       '${(await getApplicationSupportDirectory()).path}/diagnostics.log',
     ),
   );
+  final sections = SectionStateRepository(store: store);
   final session = SessionRepositoryRemote(
     authApi: AuthApi(client),
     credentials: credentials,
@@ -329,6 +330,7 @@ Repositories createRepositories() {
       quickTiles.clear,
       deviceControls.clear,
       dashboard.clear,
+      sections.clear,
       logs.clear,
     ],
   );
@@ -419,6 +421,6 @@ Repositories createRepositories() {
     lock: lock,
     kiosk: kiosk,
     firstStart: FirstStartRepository(store: store),
-    sections: SectionStateRepository(store: store),
+    sections: sections,
   );
 }

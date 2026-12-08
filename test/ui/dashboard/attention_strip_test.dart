@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/attention.dart';
 import 'package:waylight_mobile/domain/models/compact_state.dart';
 import 'package:waylight_mobile/domain/models/dashboard.dart';
@@ -98,6 +99,31 @@ void main() {
     expect(entries.first.level, CompactLevel.problem);
   });
 
+  test('keeps what a widget last said when reading it fails', () async {
+    final vm = create();
+    addTearDown(vm.dispose);
+    await vm.load.execute();
+    await pumpEventQueue();
+
+    compact.byKind['todos'] = const Result.error(
+      ApiException(ApiFailure.unreachable),
+    );
+    await vm.load.execute();
+    await pumpEventQueue();
+
+    expect([
+      for (final e in vm.attentionOf(tab)) e.widget.id,
+    ], contains('todos'));
+  });
+
+  test('stays quiet when the states arrive after dispose', () async {
+    final vm = create();
+    await vm.load.execute();
+    vm.dispose();
+
+    await pumpEventQueue();
+  });
+
   testWidgets('shows three entries and a count, and opens the widget', (
     tester,
   ) async {
@@ -124,6 +150,27 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(WidgetFullScreen), findsOneWidget);
+  });
+
+  testWidgets('shows on a tab without widgets', (tester) async {
+    await tester.pumpScreen(
+      const Scaffold(
+        body: TabPage(
+          tab: DashboardTab(id: 'empty', name: 'Home', widgets: []),
+          registry: WidgetRegistry({}),
+          attention: [
+            AttentionStripEntry(
+              widget: WidgetPlacement(id: 'backup', kind: 'backup-status'),
+              level: CompactLevel.problem,
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('dashboard.attentionStrip')), findsOne);
+    expect(find.text(l10nEn.dashboardEmptyTab), findsOneWidget);
   });
 
   testWidgets('is hidden while nothing needs attention', (tester) async {

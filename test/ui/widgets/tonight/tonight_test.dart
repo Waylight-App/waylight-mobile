@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:waylight_mobile/data/repositories/server/server_repository.dart';
 import 'package:waylight_mobile/data/repositories/weather/weather_repository.dart';
 import 'package:waylight_mobile/domain/models/dashboard.dart';
+import 'package:waylight_mobile/ui/widgets/tonight/tonight_clock.dart';
 import 'package:waylight_mobile/ui/widgets/tonight/tonight_widget.dart';
 
 import '../../../testing/fakes/fake_server_repository.dart';
@@ -51,5 +52,17 @@ void main() {
     expect(find.text(l10nEn.tonightTitle), findsOneWidget);
     expect(find.text(l10nEn.weatherNoPlace), findsWidgets);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the clock ticks when the minute changes', (tester) async {
+    var ticks = 0;
+    final clock = TonightClock(now: () => DateTime(2026, 12, 5, 15, 10, 42))
+      ..addListener(() => ticks++);
+
+    await tester.pump(const Duration(seconds: 17));
+    expect(ticks, 0);
+    await tester.pump(const Duration(seconds: 1));
+    expect(ticks, 1);
+    clock.dispose();
   });
 }

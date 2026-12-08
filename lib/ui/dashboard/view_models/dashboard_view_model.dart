@@ -182,6 +182,7 @@ class DashboardViewModel extends ChangeNotifier {
   }
 
   Map<String, CompactState> _states = {};
+  bool _disposed = false;
 
   /// Whether [widget] has nothing to show, as its compact state says
   /// (#288); the dashboard hides it, the edit mode still lists it.
@@ -247,11 +248,34 @@ class DashboardViewModel extends ChangeNotifier {
     }
     final states = <String, CompactState>{};
     for (final MapEntry(key: id, value: key) in keyOf.entries) {
-      if (await requests[key]! case Ok(:final value)) states[id] = value;
+      // A failed request keeps what the widget last said.
+      final state = switch (await requests[key]!) {
+        Ok(:final value) => value,
+        Error() => _states[id],
+      };
+      if (state != null) states[id] = state;
     }
+    final unchanged = _looksLike(states, _states);
     _states = states;
-    notifyListeners();
+    if (!unchanged) notifyListeners();
   }
+
+  // Compares what the dashboard shows of the states.
+  static bool _looksLike(
+    Map<String, CompactState> a,
+    Map<String, CompactState> b,
+  ) =>
+      a.length == b.length &&
+      a.entries.every((entry) {
+        final one = entry.value;
+        final other = b[entry.key];
+        return other != null &&
+            one.empty == other.empty &&
+            one.level == other.level &&
+            one.title.key == other.title.key &&
+            one.title.text == other.title.text &&
+            mapEquals(one.title.params, other.title.params);
+      });
 
   bool _demo = false;
   bool _demoHidden = false;
@@ -385,8 +409,15 @@ class DashboardViewModel extends ChangeNotifier {
     return result;
   }
 
+  // Answers can arrive after the dashboard is gone.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     _arranging?.dispose();
     _offline?.removeListener(notifyListeners);
     _attention?.removeListener(notifyListeners);
