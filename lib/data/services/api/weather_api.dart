@@ -138,9 +138,10 @@ Weather? parseWeather(Object? json) {
   return null;
 }
 
-/// A moment such as the server's `sunrise`; `null` if absent or unreadable.
+/// A moment such as the server's `sunrise` in local time; `null` if absent or
+/// unreadable.
 DateTime? _instant(Object? value) =>
-    value is String ? DateTime.tryParse(value) : null;
+    value is String ? DateTime.tryParse(value)?.toLocal() : null;
 
 /// The hours of the forecast; entries that do not match are left out, as
 /// old servers send none.
