@@ -164,6 +164,7 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                         ),
                         child: TextField(
                           controller: _input,
+                          textCapitalization: TextCapitalization.sentences,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => _add(),
                           decoration: InputDecoration(
@@ -211,6 +212,7 @@ class _TagItemDialogState extends State<_TagItemDialog> {
       content: TextField(
         key: const ValueKey('shopping.tagItem'),
         controller: _controller,
+        textCapitalization: TextCapitalization.sentences,
         autofocus: true,
         decoration: InputDecoration(labelText: l10n.tagShoppingItem),
         onSubmitted: (text) => Navigator.pop(context, text),

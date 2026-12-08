@@ -224,11 +224,13 @@ class _NewEventSheetState extends State<NewEventSheet> {
           ),
           TextField(
             controller: _title,
+            textCapitalization: TextCapitalization.sentences,
             autofocus: true,
             decoration: InputDecoration(labelText: l10n.calendarEventTitle),
           ),
           TextField(
             controller: _location,
+            textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(labelText: l10n.calendarEventLocation),
           ),
           if (widget.calendars.length > 1)

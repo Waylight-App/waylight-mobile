@@ -104,6 +104,7 @@ class _TodoSheetState extends State<TodoSheet> {
           TextField(
             key: const ValueKey('todo.title'),
             controller: _title,
+            textCapitalization: TextCapitalization.sentences,            
             autofocus: true,
             decoration: InputDecoration(
               labelText: l10n.todosTitleLabel,

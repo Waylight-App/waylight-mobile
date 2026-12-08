@@ -274,6 +274,17 @@ void main() {
       expect(repo.writes, ['update 2']);
     });
 
+    testWidgets('starts the title with a capital letter', (tester) async {
+      await pump(tester);
+      await tester.tap(find.text('Bread'));
+      await tester.pumpAndSettle();
+
+      final field = tester.widget<TextField>(
+        find.byKey(const ValueKey('todo.title')),
+    );
+      expect(field.textCapitalization, TextCapitalization.sentences);
+    });
+
     testWidgets('deletes from the sheet', (tester) async {
       await pump(tester);
 

@@ -160,6 +160,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
             children: [
               TextField(
                 controller: _title,
+                textCapitalization: TextCapitalization.sentences,
                 autofocus: _vm.isNew,
                 style: Theme.of(context).textTheme.titleLarge,
                 decoration: InputDecoration(hintText: l10n.calendarEventTitle),
@@ -167,6 +168,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
               const SizedBox(height: Dimens.gapSmall),
               TextField(
                 controller: _body,
+                textCapitalization: TextCapitalization.sentences,
                 minLines: 12,
                 maxLines: null,
                 keyboardType: TextInputType.multiline,

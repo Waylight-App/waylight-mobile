@@ -137,6 +137,7 @@ class _ShoppingListState extends State<_ShoppingList> {
                 const SizedBox(height: Dimens.gapTiny),
                 TextField(
                   controller: _input,
+                  textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _add(),
                   decoration: InputDecoration(

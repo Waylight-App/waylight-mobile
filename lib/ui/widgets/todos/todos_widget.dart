@@ -211,6 +211,7 @@ class _TodoListState extends State<_TodoList> {
               TextField(
                 key: const ValueKey('todos.new'),
                 controller: _title,
+                textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _add(),
                 decoration: InputDecoration(

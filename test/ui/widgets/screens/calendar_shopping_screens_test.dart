@@ -169,6 +169,22 @@ void main() {
     expect(find.textContaining('Shared with'), findsNothing);
   });
 
+  testWidgets('starts the item with a capital letter', (tester) async {
+    final shopping = FakeShoppingRepository()
+        ..lists = const [ShoppingList(id: 'l1', name: 'Weekly shop')]
+        ..itemList = const [ShoppingItem(id: 'a', summary: 'Oat milk')];
+    final vm = ShoppingViewModel(
+      serverRepository: servers,
+      shoppingRepository: shopping,
+  );
+    addTearDown(vm.dispose);
+    await tester.pumpScreen(ShoppingScreen(viewModel: vm));
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textCapitalization, TextCapitalization.sentences);
+  });
+
   group('shopping undo', () {
     late FakeShoppingRepository shopping;
     late ShoppingViewModel vm;
