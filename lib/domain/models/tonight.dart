@@ -15,14 +15,17 @@ final class TonightOutlook {
   /// not cover stay `null`.
   factory TonightOutlook.of(Weather weather, DateTime now) {
     final today = DateTime(now.year, now.month, now.day);
-    // After midnight the coming morning is still on today's date.
-    final tomorrow = now.hour < morningStartHour
+    // After midnight the evening is over and the coming morning is still on
+    // today's date.
+    final beforeMorning = now.hour < morningStartHour;
+    final tomorrow = beforeMorning
         ? today
         : DateTime(now.year, now.month, now.day + 1);
     final currentHour = DateTime(now.year, now.month, now.day, now.hour);
     final evening = [
       for (final h in weather.hours)
-        if (_sameDay(h.time, today) &&
+        if (!beforeMorning &&
+            _sameDay(h.time, today) &&
             h.time.hour >= eveningStartHour &&
             !h.time.isBefore(currentHour))
           h,
@@ -66,7 +69,8 @@ final class TonightOutlook {
   /// The temperature, in °C, at or below which the morning has frost.
   static const double frostBelow = 0;
 
-  /// The rest of this evening; `null` once it is over or not forecast.
+  /// The rest of this evening; `null` once it is over (until the morning
+  /// starts) or not forecast.
   final EveningOutlook? evening;
 
   /// The lowest temperature of the coming morning between

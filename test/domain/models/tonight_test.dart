@@ -73,4 +73,12 @@ void main() {
     );
     expect(o.morning, -2);
   });
+
+  test('calls no coming evening tonight after midnight', () {
+    final o = TonightOutlook.of(
+      _weather([_hour(DateTime(2026, 12, 6, 19), 4)]),
+      DateTime(2026, 12, 6, 1, 30),
+    );
+    expect(o.evening, isNull);
+  });
 }

@@ -39,7 +39,7 @@ void main() {
           'temperatureMax': 5,
           'weatherCode': 0,
           'sunrise': '2026-11-19T06:30:00Z',
-          'sunset': '2026-11-19T15:45:00Z',
+          'sunset': '2026-11-19T16:45:00+01:00',
         },
         {
           'date': '2026-11-20',
@@ -51,8 +51,15 @@ void main() {
       ],
     })!;
     expect(weather.isDay, isFalse);
-    expect(weather.days.first.sunrise, DateTime.utc(2026, 11, 19, 6, 30));
-    expect(weather.days.first.sunset, DateTime.utc(2026, 11, 19, 15, 45));
+    // UTC and offset values both come out as local time.
+    expect(
+      weather.days.first.sunrise,
+      DateTime.utc(2026, 11, 19, 6, 30).toLocal(),
+    );
+    expect(
+      weather.days.first.sunset,
+      DateTime.utc(2026, 11, 19, 15, 45).toLocal(),
+    );
     expect(weather.days.last.sunrise, isNull);
 
     expect(parseWeather(jsonDecode(demo))!.isDay, isTrue);
