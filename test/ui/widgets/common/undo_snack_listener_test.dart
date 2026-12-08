@@ -48,6 +48,20 @@ void main() {
     await actions.flush();
   });
 
+  testWidgets('a message waiting behind the offer stays', (tester) async {
+    await tester.pumpScreen(listener(shown: true));
+    tick();
+    await tester.pumpAndSettle();
+    ScaffoldMessenger.of(tester.element(find.byType(Scaffold).last))
+        .showSnackBar(const SnackBar(content: Text('Refused')));
+
+    await tester.pumpScreen(listener(shown: false));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Refused'), findsOneWidget);
+    await actions.flush();
+  });
+
   testWidgets('pausing the app sends what waits', (tester) async {
     await tester.pumpScreen(listener(shown: true));
     tick();

@@ -44,6 +44,7 @@ class _UndoSnackListenerState extends State<UndoSnackListener> {
   late final AppLifecycleListener _lifecycle;
   ScaffoldMessengerState? _messenger;
   ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _shown;
+  bool _visible = false;
 
   @override
   void initState() {
@@ -76,12 +77,17 @@ class _UndoSnackListenerState extends State<UndoSnackListener> {
     super.dispose();
   }
 
-  // Only while the offer of this widget is open; other messages stay.
+  // Only while the offer of this widget is open. Messages waiting behind it
+  // stay; an offer that is not on screen yet can only be dropped with all.
   void _hide() {
     final messenger = _messenger;
     if (_shown == null || messenger == null || !messenger.mounted) return;
     _shown = null;
-    messenger.clearSnackBars();
+    if (_visible) {
+      messenger.hideCurrentSnackBar();
+    } else {
+      messenger.clearSnackBars();
+    }
   }
 
   void _show() {
@@ -91,6 +97,7 @@ class _UndoSnackListenerState extends State<UndoSnackListener> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     if (messenger == null) return;
     messenger.hideCurrentSnackBar();
+    _visible = false;
     final shown = messenger.showSnackBar(
       SnackBar(
         content: Text(switch (offer.action) {
@@ -99,6 +106,7 @@ class _UndoSnackListenerState extends State<UndoSnackListener> {
         }),
         duration: widget.window,
         persist: false,
+        onVisible: () => _visible = true,
         action: SnackBarAction(label: l10n.quickUndo, onPressed: offer.undo),
       ),
     );
