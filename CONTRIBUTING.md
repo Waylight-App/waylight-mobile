@@ -10,6 +10,21 @@ to the [server repository](https://github.com/Waylight-App/waylight).
 Do not report security vulnerabilities in a public issue or pull request.
 [SECURITY.md](SECURITY.md) describes how to report them privately.
 
+## Where things go
+
+The app shares its Discussions with the server.
+
+| You have | Go to |
+| --- | --- |
+| A question or a setup problem | [Q&A](https://github.com/Waylight-App/waylight/discussions/categories/q-a) |
+| An idea | [Ideas](https://github.com/Waylight-App/waylight/discussions/categories/ideas); accepted ideas become an issue |
+| A bug in the app | The [bug report form](https://github.com/Waylight-App/waylight-mobile/issues/new/choose) |
+
+## Pull requests
+
+Comment on an issue before you start, so that nobody works on it twice. Every
+pull request is reviewed, and the maintainer decides whether it is merged.
+
 ## Development setup (about 10 minutes)
 
 Requirements: Flutter in the version of [`.fvmrc`](.fvmrc) (we recommend
