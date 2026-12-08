@@ -68,12 +68,12 @@ jobs:
       # The release build runs R8, which the release workflow relies on.
       - run: flutter build apk --release
       - name: The APKs contain no Google services
-        # grep reads the whole dex (no -q), so an early exit cannot hide a
-        # match behind a broken pipe.
+        # The dex is extracted first, so a missing or broken APK fails the
+        # step instead of passing as a file without matches.
         run: |
           for apk in build/app/outputs/flutter-apk/app-{debug,release}.apk; do
-            matches=$(unzip -p "$apk" 'classes*.dex' | grep -acE 'com/google/(firebase|android/gms)' || true)
-            if [ "$matches" != "0" ]; then
+            unzip -p "$apk" 'classes*.dex' > "$RUNNER_TEMP/classes.dex"
+            if grep -aqE 'com/google/(firebase|android/gms)' "$RUNNER_TEMP/classes.dex"; then
               echo "::error::$apk contains Firebase or Play services classes (ADR 0008)."
               exit 1
             fi
