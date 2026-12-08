@@ -54,6 +54,17 @@ void main() {
     expect(notes.changes, isEmpty);
   });
 
+  test('a refusal after the view is gone reloads nothing', () async {
+    notes.fail = const ApiException(ApiFailure.conflict);
+    vm
+      ..remove(router)
+      ..dispose();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(notes.changes, ['delete:n1']);
+    expect(notes.calls, hasLength(1));
+  });
+
   test('a refused removal brings the note back with a message', () async {
     notes.fail = const ApiException(ApiFailure.unreachable);
     vm.remove(router);

@@ -169,6 +169,7 @@ class _TodoListState extends State<_TodoList> {
     return UndoSnackListener(
       listenable: viewModel,
       takeOffer: viewModel.takeUndoOffer,
+      flush: viewModel.flushQuickActions,
       child: ListenableBuilder(
         listenable: viewModel,
         builder: (context, _) => Column(

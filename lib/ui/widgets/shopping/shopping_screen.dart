@@ -60,6 +60,7 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
     return UndoSnackListener(
       listenable: vm,
       takeOffer: vm.takeUndoOffer,
+      flush: vm.flushQuickActions,
       child: ErrorSnackListener(
         listenable: vm,
         takeError: vm.takeLastError,

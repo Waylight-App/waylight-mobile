@@ -22,6 +22,9 @@ class FakeShoppingRepository implements ShoppingRepository {
   /// The changes asked for, as `done:<id>`, `add:<text>` or `clear`.
   final List<String> calls = [];
 
+  /// The list of every [setDone] call.
+  final List<String> doneLists = [];
+
   @override
   Future<Result<ShoppingOverview>> overview(ServerAddress server) async =>
       Result.ok(
@@ -62,6 +65,7 @@ class FakeShoppingRepository implements ShoppingRepository {
     required bool done,
   }) async {
     calls.add('done:$itemId');
+    doneLists.add(listId);
     if (fail case final e?) return Result.error(e);
     return const Result.ok(null);
   }

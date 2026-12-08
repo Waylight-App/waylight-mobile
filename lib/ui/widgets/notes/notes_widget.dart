@@ -44,6 +44,7 @@ class NotesWidget extends StatelessWidget {
         builder: (context, loaded) => UndoSnackListener(
           listenable: viewModel,
           takeOffer: viewModel.takeUndoOffer,
+          flush: viewModel.flushQuickActions,
           child: ErrorSnackListener(
             listenable: viewModel,
             takeError: viewModel.takeLastError,

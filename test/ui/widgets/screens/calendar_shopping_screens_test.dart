@@ -216,5 +216,15 @@ void main() {
 
       expect(shopping.calls, ['done:a', 'clear']);
     });
+
+    test('a tick goes to its list after another one was picked', () async {
+      await vm.toggle(vm.items.first);
+      const other = ShoppingList(id: 'l2', name: 'Hardware store');
+      shopping.lists = [...shopping.lists, other];
+      await vm.select(other);
+      await vm.flushQuickActions();
+
+      expect(shopping.doneLists, ['l1']);
+    });
   });
 }
