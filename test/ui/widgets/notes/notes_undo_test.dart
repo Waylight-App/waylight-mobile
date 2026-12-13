@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waylight_mobile/domain/models/api_exception.dart';
 import 'package:waylight_mobile/domain/models/note.dart';
+import 'package:waylight_mobile/domain/models/server_status.dart';
 import 'package:waylight_mobile/ui/widgets/notes/notes_view_model.dart';
 import 'package:waylight_mobile/utils/deferred_actions.dart';
 import 'package:waylight_mobile/utils/result.dart';
@@ -30,6 +31,33 @@ void main() {
       .visible((vm.load.result! as Ok<List<Note>>).value)
       .map((n) => n.id)
       .toList();
+
+  for (final (role, allowed) in [
+    ('owner', true),
+    ('member', true),
+    ('guest', false),
+    ('kiosk', false),
+  ]) {
+    test(
+      'the $role role ${allowed ? 'may' : 'may not'} create notes',
+      () async {
+        final server = FakeServerRepository(current: testServer())
+          ..statusResult = Result.ok(
+            ServerStatus(setupRequired: false, role: role),
+          );
+        final roleVm = NotesViewModel(
+          scope: NotesScope.all,
+          serverRepository: server,
+          notesRepository: notes,
+        );
+        await Future<void>.delayed(Duration.zero);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(roleVm.canEdit, allowed);
+        roleVm.dispose();
+      },
+    );
+  }
 
   test('a removed note is hidden and sent after the undo time', () async {
     vm.remove(router);
