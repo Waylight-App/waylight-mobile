@@ -31,6 +31,7 @@ class NotesViewModel extends ChangeNotifier {
   }) {
     _deferred = DeferredActions(window: undoWindow, onChange: notifyListeners);
     load = Command0(_load)..execute().ignore();
+    _loadRole().ignore();
   }
 
   /// Which notes are shown.
@@ -41,6 +42,17 @@ class NotesViewModel extends ChangeNotifier {
   final _gone = <String>{};
   Exception? _lastError;
   bool _disposed = false;
+  bool _canEdit = false;
+
+  /// Whether the account may create notes; guests and kiosks may not.
+  bool get canEdit => _canEdit;
+
+  Future<void> _loadRole() async {
+    if (await _serverRepository.status() case Ok(:final value)) {
+      _canEdit = value.role != 'guest' && value.role != 'kiosk';
+      notifyListeners();
+    }
+  }
 
   /// Loads the notes; run again to reload.
   late final Command0<List<Note>> load;

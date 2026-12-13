@@ -79,7 +79,7 @@ class NotesWidget extends StatelessWidget {
                         child: _NoteRow(note: note),
                       ),
                     ),
-                    if (!WidgetSizeScope.inGrid(context))
+                    if (viewModel.canEdit && !WidgetSizeScope.inGrid(context))
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton.icon(
