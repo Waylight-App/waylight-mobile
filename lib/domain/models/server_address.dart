@@ -8,7 +8,8 @@ enum InvalidServerAddressReason {
   /// The scheme is neither `http` nor `https`.
   unsupportedScheme,
 
-  /// The text has no host or cannot be parsed.
+  /// The text has no host, the host contains spaces or other characters a
+  /// host name cannot have, or the text cannot be parsed.
   malformed,
 
   /// The address contains a user name, password, query or fragment.
@@ -51,7 +52,7 @@ final class ServerAddress {
 
     final withScheme = text.contains('://') ? text : 'https://$text';
     final uri = Uri.tryParse(withScheme);
-    if (uri == null || uri.host.isEmpty) {
+    if (uri == null || uri.host.isEmpty || uri.host.contains('%')) {
       return _invalid(InvalidServerAddressReason.malformed);
     }
     if (uri.scheme != 'http' && uri.scheme != 'https') {

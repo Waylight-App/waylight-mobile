@@ -28,6 +28,8 @@ void main() {
       '   ': InvalidServerAddressReason.empty,
       'ftp://example.org': InvalidServerAddressReason.unsupportedScheme,
       'https://': InvalidServerAddressReason.malformed,
+      'not a url': InvalidServerAddressReason.malformed,
+      'my server.local': InvalidServerAddressReason.malformed,
       'https://user:secret@example.org':
           InvalidServerAddressReason.unexpectedParts,
       'https://example.org/?a=b': InvalidServerAddressReason.unexpectedParts,
