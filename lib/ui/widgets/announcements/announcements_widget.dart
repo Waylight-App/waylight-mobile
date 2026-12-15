@@ -290,6 +290,7 @@ class _FormState extends State<_Form> {
             TextField(
               key: const ValueKey('announcement.title'),
               controller: _title,
+              textCapitalization: TextCapitalization.sentences,
               maxLength: Announcement.maxTitle,
               decoration: InputDecoration(
                 labelText: l10n.announcementTitleField,
@@ -299,6 +300,7 @@ class _FormState extends State<_Form> {
             TextField(
               key: const ValueKey('announcement.body'),
               controller: _body,
+              textCapitalization: TextCapitalization.sentences,
               minLines: 4,
               maxLines: 10,
               maxLength: Announcement.maxBody,

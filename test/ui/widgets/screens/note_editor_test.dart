@@ -141,4 +141,13 @@ void main() {
     expect(notes.byId, isEmpty);
     expect(find.text('open'), findsOneWidget);
   });
+
+  testWidgets('starts both fields with a capital letter', (tester) async {
+    await open(tester, '');
+    final fields = tester.widgetList<TextField>(find.byType(TextField));
+    expect(fields.length, 2);
+    for (final field in fields) {
+      expect(field.textCapitalization, TextCapitalization.sentences);
+    }
+  });
 }
