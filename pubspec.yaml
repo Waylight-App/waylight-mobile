@@ -19,27 +19,27 @@ dependencies:
   # Secrets (session, CSRF token) in the Keychain / Android Keystore.
   flutter_secure_storage: ^11.2.0
   # Declarative routing with redirects and deep links; maintained by the Flutter team.
-  go_router: ^18.1.4
+  go_router: ^18.2.1
   # Minimal HTTP client from the Dart team; no interceptors needed.
-  http: ^1.6.0
+  http: ^1.7.0
   # Required by flutter gen-l10n for plurals, dates and numbers.
   intl: ^0.20.3
   # The app lock with biometrics or the device PIN (#46); Flutter team.
-  local_auth: ^3.0.2
+  local_auth: ^3.0.4
   # Hierarchical loggers from the Dart team instead of print().
   logging: ^1.3.0
   # Parses the Markdown of announcements and notes (ADR 0013); Dart team.
-  markdown: ^7.3.1
+  markdown: ^7.4.0
   # Material widgets, decoupled from the framework since Flutter 3.50.
-  material_ui: ^1.12.0
+  material_ui: ^1.14.0
   # The app's version and build number for the settings; the platform
   # knows them, Dart does not.
   package_info_plus: ^10.2.2
   # The app's private directory for the offline copy of the dashboard
   # (ADR 0007); Flutter team.
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   # Dependency injection of repositories and view models (official architecture guide).
-  provider: ^6.1.5+1
+  provider: ^6.1.6
   # Shortcuts on the launcher icon (#50); Flutter team.
   quick_actions: ^1.1.1
   # IANA time zones for the clock widget; pure Dart from the Dart team, no
