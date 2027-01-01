@@ -81,5 +81,5 @@ dependencies {
     // JVM unit tests of the native push code; org.json is only a stub in
     // the Android SDK outside a device.
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20260814")
+    testImplementation("org.json:json:20261213")
 }
